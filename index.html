@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GOPAL – Guardian Of Planet And Life | Shriyan Ghosh, Age 8, Murfreesboro TN</title>
+<meta name="description" content="GOPAL (Guardian Of Planet And Life) — created by Shriyan Ghosh, 3rd grader at Poplar Hill Elementary, Murfreesboro TN. Live air quality, pollen, asthma, and environmental health for kids worldwide."/>
+<meta name="keywords" content="GOPAL, Shriyan Ghosh, kids health, air quality, asthma, pollen, environmental health, Murfreesboro TN, Poplar Hill Elementary, Mini ExplorYT, Bansuri, STEM club, sustainability"/>
+<meta name="author" content="Shriyan Ghosh"/>
+<meta property="og:title" content="GOPAL — Guardian Of Planet And Life | Shriyan Ghosh"/>
+<meta property="og:description" content="Live air quality, pollen & environmental health for kids — created by Shriyan Ghosh, age 8, asthma fighter & young activist from Murfreesboro, TN."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://gopal.kids"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="GOPAL — Guardian Of Planet And Life"/>
+<meta name="twitter:description" content="Kid-built live environmental health platform by Shriyan Ghosh, 3rd grader, Murfreesboro TN."/>
+<meta name="theme-color" content="#1a3a2a"/>
+<link rel="canonical" href="https://gopal.kids"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --forest:   #1a3a2a;
+  --canopy:   #2d6a4f;
+  --fern:     #40916c;
+  --leaf:     #52b788;
+  --mint:     #74c69d;
+  --sage:     #95d5b2;
+  --mist:     #d8f3dc;
+  --earth:    #5c3317;
+  --bark:     #7d4e24;
+  --clay:     #a0522d;
+  --sand:     #d4956a;
+  --cream:    #faf6f0;
+  --parchment:#f2ece2;
+  --sky:      #457b9d;
+  --water:    #a8dadc;
+  --sun:      #e9c46a;
+  --coral:    #e76f51;
+  --text:     #1c2b1e;
+  --muted:    #4a6357;
+  --radius:   16px;
+  --radius-lg:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* ── ORGANIC TEXTURE OVERLAYS ── */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='.03'/%3E%3C/svg%3E");
+  opacity:.4;mix-blend-mode:multiply;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(26,58,42,.96);backdrop-filter:blur(20px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;height:60px;
+  border-bottom:1px solid rgba(82,183,136,.2);
+  box-shadow:0 4px 30px rgba(0,0,0,.25);
+}
+.logo {
+  font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;
+  color:var(--sage);display:flex;align-items:center;gap:.5rem;
+  letter-spacing:.02em;
+}
+.logo-sub {
+  font-family:'DM Sans',sans-serif;font-size:.55rem;font-weight:500;
+  color:rgba(149,213,178,.65);display:block;line-height:1.3;
+  text-transform:uppercase;letter-spacing:.1em;margin-left:.3rem;
+}
+.nav-links{display:flex;gap:.15rem;flex-wrap:wrap;align-items:center;}
+.nav-links a {
+  font-size:.72rem;font-weight:600;color:rgba(255,255,255,.65);
+  text-decoration:none;padding:.28rem .6rem;border-radius:30px;transition:all .2s;
+  letter-spacing:.02em;
+}
+.nav-links a:hover{background:rgba(82,183,136,.2);color:var(--sage);}
+
+/* ── LOC BAR ── */
+#loc-bar {
+  background:linear-gradient(90deg,var(--forest),#0d2318);
+  color:#fff;text-align:center;padding:.42rem 1rem;font-size:.78rem;
+  font-weight:500;margin-top:60px;letter-spacing:.02em;
+  border-bottom:1px solid rgba(82,183,136,.15);
+}
+.live-badge {
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:rgba(82,183,136,.2);border:1px solid rgba(82,183,136,.4);
+  border-radius:20px;padding:.12rem .55rem;font-size:.68rem;font-weight:700;
+  color:var(--sage);letter-spacing:.04em;
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--leaf);
+  animation:livePulse 2s ease-in-out infinite;}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.8);}}
+.spinner{display:inline-block;width:16px;height:16px;
+  border:2.5px solid rgba(82,183,136,.25);border-top-color:var(--leaf);
+  border-radius:50%;animation:spin .75s linear infinite;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ══════════════════════════════════
+   HERO — dark forest immersive
+══════════════════════════════════ */
+.hero {
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(64,145,108,.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 20%, rgba(69,123,157,.12) 0%, transparent 50%),
+    linear-gradient(170deg, #0d1f14 0%, #1a3a2a 45%, #0f2318 100%);
+  padding:70px 2rem 3rem;text-align:center;position:relative;overflow:hidden;
+}
+/* Subtle leaf pattern bg */
+.hero-leaf-bg {
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.hero-leaf-bg::before {
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 85%, rgba(82,183,136,.07) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(233,196,106,.05) 0%, transparent 35%),
+    radial-gradient(circle at 50% 50%, rgba(26,58,42,.4) 0%, transparent 70%);
+}
+/* Animated floating particles */
+.particle {
+  position:absolute;border-radius:50%;pointer-events:none;
+  animation:floatParticle linear infinite;
+}
+@keyframes floatParticle {
+  0%{transform:translateY(100vh) rotate(0deg);opacity:0;}
+  10%{opacity:.6;}
+  90%{opacity:.3;}
+  100%{transform:translateY(-100px) rotate(360deg);opacity:0;}
+}
+.hero-content{position:relative;z-index:2;max-width:880px;}
+.hero-eyebrow {
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(82,183,136,.12);border:1px solid rgba(82,183,136,.3);
+  border-radius:50px;padding:.35rem 1rem;
+  font-size:.72rem;font-weight:600;color:var(--sage);
+  margin-bottom:1.3rem;letter-spacing:.08em;text-transform:uppercase;
+}
+.hero h1 {
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(3.5rem,10vw,7rem);color:#fff;line-height:.95;
+  margin-bottom:.5rem;
+  text-shadow:0 8px 40px rgba(0,0,0,.4);
+}
+.hero h1 .accent{color:var(--leaf);}
+.hero-full-name {
+  font-family:'DM Sans',sans-serif;font-size:clamp(.85rem,1.8vw,.95rem);
+  font-weight:400;color:rgba(149,213,178,.7);letter-spacing:.22em;
+  text-transform:uppercase;margin-bottom:1.6rem;
+}
+#hero-live {
+  font-size:clamp(.82rem,1.6vw,.98rem);color:rgba(255,255,255,.88);
+  font-weight:500;line-height:2;margin-bottom:2rem;min-height:3.5em;
+  background:rgba(0,0,0,.25);border-radius:var(--radius);
+  padding:.9rem 1.4rem;border:1px solid rgba(82,183,136,.15);
+  backdrop-filter:blur(8px);
+}
+.hero-pills {
+  display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem;
+}
+.pill {
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);
+  border-radius:50px;padding:.32rem .85rem;font-size:.76rem;font-weight:500;
+  color:rgba(255,255,255,.85);backdrop-filter:blur(4px);
+  transition:all .25s;
+}
+.pill:hover{background:rgba(82,183,136,.15);border-color:rgba(82,183,136,.4);color:var(--sage);}
+.hero-btns{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap;}
+.btn {
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.88rem;
+  padding:.7rem 1.65rem;border-radius:50px;border:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s,opacity .2s;
+  text-decoration:none;display:inline-block;letter-spacing:.02em;
+}
+.btn-forest {
+  background:linear-gradient(135deg,var(--leaf),var(--canopy));
+  color:#fff;box-shadow:0 4px 22px rgba(82,183,136,.35);
+}
+.btn-forest:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(82,183,136,.5);}
+.btn-earth {
+  background:linear-gradient(135deg,var(--sand),var(--clay));
+  color:#fff;box-shadow:0 4px 22px rgba(160,82,45,.3);
+}
+.btn-earth:hover{transform:translateY(-2px);}
+.btn-outline {
+  background:transparent;border:1.5px solid rgba(255,255,255,.3);
+  color:rgba(255,255,255,.85);
+}
+.btn-outline:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5);}
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,.3);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.4rem;
+}
+.scroll-arrow{width:20px;height:20px;border-right:2px solid rgba(255,255,255,.3);
+  border-bottom:2px solid rgba(255,255,255,.3);transform:rotate(45deg);
+  animation:scrollBounce 1.8s ease-in-out infinite;}
+@keyframes scrollBounce{0%,100%{transform:rotate(45deg) translateY(0);}50%{transform:rotate(45deg) translateY(4px);}}
+
+/* ══════════════════════════════════
+   ABOUT SHRIYAN — centerpiece
+══════════════════════════════════ */
+#about {
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(64,145,108,.1) 0%, transparent 50%),
+    linear-gradient(160deg, var(--forest) 0%, #0f2318 60%, #1a3a2a 100%);
+  padding:6rem 2rem;overflow:hidden;position:relative;
+}
+#about::before {
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(82,183,136,.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.about-inner{max-width:1100px;margin:0 auto;}
+.about-label {
+  font-family:'Caveat',cursive;font-size:1.5rem;color:var(--sand);
+  text-align:center;margin-bottom:.3rem;transform:rotate(-1deg);display:block;
+}
+.about-title {
+  font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);
+  font-weight:900;color:#fff;text-align:center;margin-bottom:3rem;
+}
+.about-title span{color:var(--leaf);}
+.about-grid {
+  display:grid;grid-template-columns:320px 1fr;gap:3.5rem;align-items:start;
+}
+/* Photo side */
+.about-photo-side{position:relative;}
+.photo-frame {
+  position:relative;display:inline-block;
+}
+.photo-frame::before {
+  content:'';position:absolute;inset:-3px;border-radius:28px;
+  background:linear-gradient(135deg,var(--leaf),var(--sun),var(--coral),var(--leaf));
+  background-size:300% 300%;animation:gradBorder 4s ease infinite;
+  z-index:0;
+}
+@keyframes gradBorder{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.shriyan-photo {
+  width:280px;height:340px;object-fit:cover;object-position:top center;
+  border-radius:26px;display:block;position:relative;z-index:1;
+}
+.photo-caption {
+  font-family:'Caveat',cursive;font-size:1.1rem;color:var(--sand);
+  text-align:center;margin-top:.8rem;
+}
+/* Floating badges */
+.badge-float {
+  position:absolute;background:#fff;border-radius:var(--radius);
+  padding:.5rem .85rem;box-shadow:0 8px 30px rgba(0,0,0,.25);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;z-index:3;
+  animation:badgeFloat 3s ease-in-out infinite;
+}
+.badge-float .bf-icon{font-size:1.2rem;}
+.badge-float .bf-text{font-size:.72rem;font-weight:700;color:var(--text);line-height:1.3;}
+.badge-float .bf-sub{font-size:.64rem;color:var(--muted);display:block;}
+.badge1{top:20px;right:-30px;animation-delay:0s;}
+.badge2{bottom:80px;left:-30px;animation-delay:1.5s;}
+.badge3{bottom:20px;right:-20px;animation-delay:.8s;}
+@keyframes badgeFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+/* Text side */
+.about-text-side{}
+.about-name-block{margin-bottom:1.4rem;}
+.about-name-block .name-label{
+  font-size:.72rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--mint);margin-bottom:.4rem;
+  display:block;
+}
+.about-name-block h2 {
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(2rem,5vw,3rem);color:#fff;line-height:1.05;margin-bottom:.4rem;
+}
+.about-quote {
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1.05rem;color:rgba(149,213,178,.85);line-height:1.65;
+  border-left:3px solid var(--leaf);padding-left:1rem;margin-bottom:1.5rem;
+}
+.about-bio {
+  font-size:.9rem;color:rgba(255,255,255,.75);line-height:1.9;
+  margin-bottom:1.6rem;
+}
+.about-bio strong{color:rgba(255,255,255,.95);font-weight:600;}
+/* Fact chips grid */
+.fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.6rem;}
+.fact-chip {
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(82,183,136,.2);
+  border-radius:var(--radius);padding:.8rem 1rem;
+  display:flex;gap:.65rem;align-items:flex-start;
+  transition:background .2s;
+}
+.fact-chip:hover{background:rgba(82,183,136,.08);}
+.fc-icon{font-size:1.3rem;flex-shrink:0;margin-top:.05rem;}
+.fc-label{font-size:.63rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--mint);display:block;margin-bottom:.18rem;}
+.fc-val{font-size:.83rem;color:rgba(255,255,255,.88);font-weight:500;line-height:1.4;}
+/* Callout banners */
+.callout {
+  border-radius:var(--radius);padding:1rem 1.2rem;
+  display:flex;gap:.85rem;align-items:flex-start;margin-bottom:.85rem;
+}
+.callout-asthma {
+  background:rgba(231,111,81,.08);border:1px solid rgba(231,111,81,.25);
+}
+.callout-stem {
+  background:rgba(233,196,106,.08);border:1px solid rgba(233,196,106,.25);
+}
+.callout-yt {
+  background:rgba(255,80,0,.08);border:1px solid rgba(255,80,0,.2);
+}
+.callout .c-icon{font-size:1.5rem;flex-shrink:0;margin-top:.1rem;}
+.callout h4 {
+  font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;
+  margin-bottom:.25rem;
+}
+.callout-asthma h4{color:var(--coral);}
+.callout-stem h4{color:var(--sun);}
+.callout-yt h4{color:#ff6b35;}
+.callout p{font-size:.81rem;color:rgba(255,255,255,.72);line-height:1.65;}
+.callout a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+/* CTA links */
+.about-ctas{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.2rem;}
+.cta-link {
+  display:inline-flex;align-items:center;gap:.45rem;
+  border-radius:50px;padding:.42rem 1.05rem;font-size:.8rem;
+  font-weight:700;text-decoration:none;transition:all .2s;
+  letter-spacing:.02em;
+}
+.cta-green{background:linear-gradient(135deg,var(--fern),var(--canopy));color:#fff;
+  box-shadow:0 3px 14px rgba(64,145,108,.3);}
+.cta-green:hover{transform:translateY(-2px);}
+.cta-red{background:linear-gradient(135deg,#e76f51,#c1440e);color:#fff;
+  box-shadow:0 3px 14px rgba(231,111,81,.3);}
+.cta-red:hover{transform:translateY(-2px);}
+.cta-blue{background:linear-gradient(135deg,var(--sky),#1d4e6b);color:#fff;
+  box-shadow:0 3px 14px rgba(69,123,157,.3);}
+.cta-blue:hover{transform:translateY(-2px);}
+/* Achievement row */
+.achievement-row {
+  display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;justify-content:center;
+}
+.ach-card {
+  background:rgba(255,255,255,.05);border:1px solid rgba(82,183,136,.2);
+  border-radius:var(--radius);padding:1rem 1.4rem;text-align:center;
+  flex:1;min-width:130px;transition:all .3s;
+}
+.ach-card:hover{background:rgba(82,183,136,.1);transform:translateY(-3px);}
+.ach-num{
+  font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;
+  color:var(--sage);display:block;
+}
+.ach-label{font-size:.68rem;font-weight:600;color:rgba(255,255,255,.55);
+  text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem;display:block;}
+
+/* ══════════════════════════════════
+   SECTION SHARED STYLES
+══════════════════════════════════ */
+section{padding:5rem 2rem;position:relative;}
+.container{max-width:1200px;margin:0 auto;}
+.sec-header{text-align:center;margin-bottom:2.8rem;}
+.sec-kicker{
+  font-family:'Caveat',cursive;font-size:1.2rem;color:var(--bark);
+  display:block;margin-bottom:.2rem;
+}
+.sec-title{
+  font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,2.4rem);
+  font-weight:900;color:var(--forest);margin-bottom:.4rem;
+}
+.sec-sub{color:var(--muted);font-weight:400;margin-bottom:0;font-size:.9rem;}
+
+/* alert + emergency */
+.alert-box {
+  background:rgba(233,196,106,.12);border-left:4px solid var(--sun);
+  border-radius:var(--radius);padding:.95rem 1.2rem;margin-bottom:1.4rem;
+  display:flex;gap:.7rem;align-items:flex-start;
+}
+.emrg-banner {
+  background:linear-gradient(135deg,var(--coral),#b5330d);
+  border-radius:var(--radius);padding:.85rem 1.4rem;
+  display:flex;align-items:center;gap:.85rem;margin-bottom:1.6rem;color:#fff;
+}
+.emrg-banner .em-icon{font-size:1.7rem;flex-shrink:0;}
+.emrg-banner h4{font-family:'Playfair Display',serif;font-size:.97rem;font-weight:700;}
+.emrg-banner p{font-size:.79rem;opacity:.9;}
+.emrg-banner .em-num{font-family:'Playfair Display',serif;font-size:1.4rem;
+  margin-left:auto;flex-shrink:0;font-weight:900;}
+
+/* ── AIR QUALITY ── */
+#air{background:linear-gradient(160deg,#edf7f1,#f0f7f4);}
+.aqi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:1.1rem;margin-bottom:2.3rem;}
+.aqi-card{background:#fff;border-radius:var(--radius);padding:1.3rem;text-align:center;
+  box-shadow:0 3px 18px rgba(45,106,79,.09);border-top:4px solid var(--leaf);
+  transition:transform .2s,box-shadow .2s;}
+.aqi-card:hover{transform:translateY(-4px);box-shadow:0 8px 26px rgba(45,106,79,.14);}
+.aqi-val{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;margin:.4rem 0;}
+.aqi-label{font-size:.7rem;font-weight:600;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.07em;}
+.aqi-status{font-size:.74rem;font-weight:700;padding:.16rem .55rem;
+  border-radius:20px;display:inline-block;margin-top:.35rem;}
+.good{background:#d8f3dc;color:#1a3a2a;}
+.moderate{background:#fef9c3;color:#78350f;}
+.unhealthy{background:#fee2e2;color:#7f1d1d;}
+.charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.6rem;}
+.chart-card{background:#fff;border-radius:var(--radius);padding:1.4rem;
+  box-shadow:0 3px 18px rgba(45,106,79,.08);}
+.chart-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;
+  margin-bottom:.9rem;color:var(--forest);}
+
+/* ── POLLEN ── */
+#allergy{background:linear-gradient(160deg,#fefbf3,#fdf6e3);}
+.pollen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:.9rem;margin-bottom:2.3rem;}
+.pollen-card{background:#fff;border-radius:var(--radius);padding:1.1rem;text-align:center;
+  box-shadow:0 3px 14px rgba(92,51,23,.09);transition:transform .2s;}
+.pollen-card:hover{transform:translateY(-3px);}
+.pollen-emoji{font-size:1.8rem;margin-bottom:.4rem;}
+.pollen-name{font-weight:600;font-size:.82rem;margin-bottom:.25rem;color:var(--earth);}
+.pollen-level{font-size:.73rem;padding:.15rem .52rem;border-radius:20px;
+  display:inline-block;font-weight:700;}
+.level-none{background:#f3f4f6;color:#6b7280;}
+.level-low{background:#d8f3dc;color:#1a3a2a;}
+.level-med{background:#fef9c3;color:#78350f;}
+.level-high{background:#fee2e2;color:#7f1d1d;}
+.level-vhigh{background:#ede9fe;color:#4c1d95;}
+.allergy-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.3rem;}
+.tip-card{background:#fff;border-radius:var(--radius);padding:1.35rem;
+  box-shadow:0 3px 14px rgba(92,51,23,.07);border-top:4px solid var(--sand);}
+.tip-card .tip-icon{font-size:1.6rem;margin-bottom:.65rem;}
+.tip-card h4{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:700;
+  margin-bottom:.45rem;color:var(--earth);}
+.tip-card ul{list-style:none;padding:0;}
+.tip-card ul li{font-size:.83rem;color:var(--muted);padding:.2rem 0;
+  display:flex;gap:.45rem;line-height:1.5;}
+.tip-card ul li::before{content:'✓';color:var(--fern);font-weight:700;flex-shrink:0;}
+
+/* ── WATER ── */
+#water{background:linear-gradient(160deg,#eaf6fb,#e0f2fe);}
+.water-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));
+  gap:1.3rem;margin-bottom:2.3rem;}
+.water-card{background:#fff;border-radius:var(--radius);padding:1.6rem;
+  box-shadow:0 3px 18px rgba(69,123,157,.1);border-left:5px solid var(--sky);
+  transition:transform .2s;}
+.water-card:hover{transform:translateY(-4px);}
+.water-icon{font-size:2rem;margin-bottom:.55rem;}
+.water-card h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;
+  margin-bottom:.35rem;color:var(--sky);}
+.water-card p{font-size:.84rem;color:var(--muted);line-height:1.65;}
+.tip-badge{display:inline-block;background:#e0f2fe;color:#075985;
+  border-radius:20px;padding:.15rem .55rem;font-size:.68rem;font-weight:700;margin-top:.4rem;}
+.progress-bar{background:#e0f2fe;border-radius:10px;height:9px;
+  margin-top:.65rem;overflow:hidden;}
+.progress-fill{height:100%;border-radius:10px;
+  background:linear-gradient(90deg,var(--sky),var(--water));}
+
+/* ── SEASONAL ── */
+#seasonal{background:linear-gradient(160deg,#fff5f5,#fde8d8);}
+.season-tabs{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
+.s-tab{padding:.38rem 1.05rem;border-radius:50px;border:1.5px solid #e5e7eb;
+  background:#fff;font-weight:600;font-size:.79rem;cursor:pointer;
+  transition:all .2s;color:var(--muted);}
+.s-tab.active,.s-tab:hover{background:var(--coral);color:#fff;border-color:var(--coral);}
+.season-content{display:none;}
+.season-content.active{display:block;}
+.illness-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1.3rem;}
+.illness-card{background:#fff;border-radius:var(--radius);padding:1.35rem;
+  box-shadow:0 3px 14px rgba(231,111,81,.07);}
+.illness-card h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;
+  margin-bottom:.65rem;display:flex;align-items:center;gap:.4rem;
+  flex-wrap:wrap;color:var(--earth);}
+.illness-card p{font-size:.83rem;color:var(--muted);line-height:1.7;}
+.severity{font-size:.68rem;font-weight:700;padding:.12rem .48rem;border-radius:20px;}
+.sev-mild{background:#d8f3dc;color:#1a3a2a;}
+.sev-mod{background:#fef9c3;color:#78350f;}
+.sev-sev{background:#fee2e2;color:#7f1d1d;}
+
+/* ── COMMUNITY ── */
+#community{background:linear-gradient(160deg,#edf7f1,#e8f5ec);}
+.community-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.3rem;margin-bottom:2.3rem;}
+.comm-card{background:#fff;border-radius:var(--radius);padding:1.5rem;
+  box-shadow:0 3px 18px rgba(45,106,79,.09);text-align:center;
+  transition:transform .2s;border-bottom:4px solid var(--leaf);}
+.comm-card:hover{transform:translateY(-4px);}
+.comm-icon{font-size:2.3rem;margin-bottom:.85rem;}
+.comm-card h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;
+  margin-bottom:.35rem;color:var(--forest);}
+.comm-card p{font-size:.82rem;color:var(--muted);line-height:1.6;}
+.wellness-item{display:flex;align-items:center;gap:1rem;margin-bottom:.95rem;
+  background:#fff;border-radius:var(--radius);padding:.85rem 1.3rem;
+  box-shadow:0 2px 10px rgba(45,106,79,.06);}
+.w-icon{font-size:1.3rem;width:32px;text-align:center;flex-shrink:0;}
+.w-info{flex:1;}
+.w-name{font-weight:600;font-size:.83rem;margin-bottom:.28rem;color:var(--forest);}
+.wellness-bar{background:#e9ecef;border-radius:10px;height:8px;overflow:hidden;}
+.wellness-fill{height:100%;border-radius:10px;}
+.wellness-pct{font-weight:700;font-size:.83rem;color:var(--muted);
+  min-width:34px;text-align:right;}
+
+/* ── CLINICS ── */
+#clinics{background:linear-gradient(160deg,#fefbf3,#fef6e6);}
+.map-container{background:#fff;border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:0 6px 30px rgba(92,51,23,.1);margin-bottom:2rem;}
+.map-header{background:linear-gradient(135deg,var(--earth),var(--clay));
+  padding:1.05rem 1.5rem;color:#fff;display:flex;align-items:center;gap:.65rem;}
+.map-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;}
+.map-body{height:320px;
+  background:linear-gradient(135deg,#d4edda 0%,#c6e8c6 50%,#b2ddb5 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;}
+.map-overlay{position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='none' stroke='%23a8d5a2' stroke-width='.4'/%3E%3C/svg%3E");
+  opacity:.5;}
+.map-pin{position:absolute;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;transform:translate(-50%,-100%);transition:transform .2s;}
+.map-pin:hover{transform:translate(-50%,-112%);}
+.pin-dot{width:26px;height:26px;border-radius:50% 50% 50% 0;border:2.5px solid #fff;
+  box-shadow:0 3px 10px rgba(0,0,0,.3);transform:rotate(-45deg);
+  display:flex;align-items:center;justify-content:center;}
+.pin-dot span{transform:rotate(45deg);font-size:.75rem;}
+.pin-label{background:#fff;border-radius:5px;padding:.1rem .36rem;font-size:.62rem;
+  font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap;
+  color:var(--earth);margin-bottom:2px;}
+.map-ph-text{font-family:'Playfair Display',serif;font-size:.88rem;color:var(--forest);
+  z-index:1;text-align:center;line-height:2;font-weight:700;}
+.clinic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.3rem;}
+.clinic-card{background:#fff;border-radius:var(--radius);padding:1.25rem;
+  box-shadow:0 3px 14px rgba(92,51,23,.07);display:flex;gap:.8rem;
+  align-items:flex-start;border-left:4px solid var(--clay);transition:transform .2s;}
+.clinic-card:hover{transform:translateY(-3px);}
+.clinic-icon{font-size:1.7rem;flex-shrink:0;}
+.clinic-card h4{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;
+  margin-bottom:.18rem;color:var(--earth);}
+.clinic-card p{font-size:.76rem;color:var(--muted);line-height:1.5;}
+.clinic-open{display:inline-block;background:#d8f3dc;color:#1a3a2a;
+  border-radius:20px;padding:.1rem .5rem;font-size:.65rem;font-weight:700;margin-top:.28rem;}
+
+/* ── TIPS ── */
+#tips{background:linear-gradient(160deg,#edf7f1,#f0f7f4);}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:1.3rem;}
+.tip-big-card{background:#fff;border-radius:var(--radius);padding:1.5rem;
+  box-shadow:0 3px 18px rgba(45,106,79,.08);transition:transform .2s;
+  position:relative;overflow:hidden;border-top:5px solid var(--leaf);}
+.tip-big-card:nth-child(2){border-top-color:var(--sky);}
+.tip-big-card:nth-child(3){border-top-color:var(--coral);}
+.tip-big-card:nth-child(4){border-top-color:var(--forest);}
+.tip-big-card:nth-child(5){border-top-color:var(--sun);}
+.tip-big-card:nth-child(6){border-top-color:var(--earth);}
+.tip-big-card:hover{transform:translateY(-4px);box-shadow:0 8px 26px rgba(45,106,79,.13);}
+.tip-big-card .t-emoji{font-size:1.9rem;margin-bottom:.55rem;}
+.tip-big-card h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;
+  margin-bottom:.55rem;color:var(--forest);}
+.tip-big-card ul{list-style:none;padding:0;}
+.tip-big-card ul li{font-size:.8rem;color:var(--muted);padding:.24rem 0;
+  border-bottom:1px solid #f0f0f0;display:flex;gap:.42rem;line-height:1.5;}
+.tip-big-card ul li:last-child{border:none;}
+.tip-big-card ul li::before{content:'🌿';font-size:.67rem;flex-shrink:0;margin-top:.1rem;}
+
+/* ── CHATBOT ── */
+#chatbot{background:linear-gradient(160deg,var(--forest),#0d1f14);}
+.chat-wrap-title .sec-title{color:var(--sage);}
+.chat-wrap-title .sec-sub{color:rgba(255,255,255,.5);}
+.chat-wrap-title .sec-kicker{color:var(--sand);}
+.chat-wrapper{max-width:660px;margin:0 auto;}
+.chat-box{background:#fff;border-radius:var(--radius-lg);
+  box-shadow:0 16px 60px rgba(0,0,0,.35);overflow:hidden;}
+.chat-header{background:linear-gradient(135deg,var(--canopy),var(--forest));
+  padding:1.05rem 1.4rem;display:flex;align-items:center;gap:.85rem;color:#fff;}
+.chat-avatar{width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.12);display:flex;align-items:center;
+  justify-content:center;font-size:1.1rem;border:2px solid rgba(82,183,136,.4);}
+.chat-header-info h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;}
+.chat-header-info p{font-size:.73rem;opacity:.8;}
+.chat-status{width:8px;height:8px;border-radius:50%;background:var(--sage);
+  border:2px solid rgba(255,255,255,.4);margin-left:auto;animation:livePulse 2s infinite;}
+.chat-messages{height:330px;overflow-y:auto;padding:1.1rem;
+  display:flex;flex-direction:column;gap:.8rem;
+  background:linear-gradient(180deg,#f5fbf6,#fff);}
+.msg{display:flex;gap:.55rem;align-items:flex-end;max-width:86%;}
+.msg.bot{align-self:flex-start;}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.msg-avatar{width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;flex-shrink:0;}
+.bot .msg-avatar{background:linear-gradient(135deg,var(--fern),var(--canopy));}
+.user .msg-avatar{background:linear-gradient(135deg,var(--sky),#1d4e6b);}
+.msg-bubble{padding:.6rem .88rem;border-radius:17px;font-size:.82rem;
+  line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.bot .msg-bubble{background:#fff;color:var(--text);
+  border-bottom-left-radius:4px;border:1px solid #d8f3dc;}
+.user .msg-bubble{background:linear-gradient(135deg,var(--canopy),var(--forest));
+  color:#fff;border-bottom-right-radius:4px;}
+.chat-input-area{padding:.8rem .95rem;background:#fff;
+  border-top:1px solid #d8f3dc;display:flex;gap:.55rem;}
+.chat-input{flex:1;border:1.5px solid #d8f3dc;border-radius:30px;
+  padding:.48rem .9rem;font-family:'DM Sans',sans-serif;font-size:.84rem;
+  font-weight:500;outline:none;transition:border-color .2s;}
+.chat-input:focus{border-color:var(--leaf);}
+.chat-send{background:linear-gradient(135deg,var(--leaf),var(--canopy));color:#fff;
+  border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;
+  transition:transform .2s;flex-shrink:0;}
+.chat-send:hover{transform:scale(1.1);}
+.quick-replies{display:flex;flex-wrap:wrap;gap:.38rem;padding:.6rem .95rem;
+  background:#f5fbf6;border-top:1px solid #e8f5e9;}
+.qr-btn{background:#d8f3dc;border:1px solid #b7e3bc;color:var(--forest);
+  border-radius:20px;padding:.22rem .65rem;font-size:.71rem;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.qr-btn:hover{background:var(--forest);color:#fff;border-color:var(--forest);}
+.typing-dot{width:6px;height:6px;border-radius:50%;background:#b7e3bc;
+  animation:typingAnim 1.4s infinite;display:inline-block;margin:0 2px;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes typingAnim{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-6px);}}
+
+/* ── FOOTER ── */
+footer{background:linear-gradient(160deg,#0d1f14,var(--forest));
+  color:#fff;padding:3rem 2rem;text-align:center;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;
+  color:var(--sage);margin-bottom:.3rem;}
+.footer-by{font-family:'Caveat',cursive;font-size:1.1rem;color:var(--sand);
+  margin-bottom:1.5rem;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:1.2rem;margin:1.5rem 0;text-align:left;}
+.footer-col h4{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;
+  margin-bottom:.55rem;color:var(--sage);}
+.footer-col a{display:block;color:rgba(255,255,255,.6);text-decoration:none;
+  font-size:.78rem;margin-bottom:.3rem;transition:color .2s;}
+.footer-col a:hover{color:var(--sage);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1rem;
+  font-size:.74rem;opacity:.55;line-height:1.8;}
+
+/* ── CALLOUT SCHOOL ── */
+.callout-school{background:rgba(233,196,106,.08);border:1px solid rgba(233,196,106,.3);border-left:4px solid var(--sun);}
+.callout-school h4{color:var(--sun);}
+
+/* ── ACHIEVEMENTS TIMELINE ── */
+.achievements-wrap{
+  max-width:900px;margin:3rem auto 0;
+  background:rgba(255,255,255,.04);border-radius:var(--radius-lg);
+  border:1px solid rgba(82,183,136,.15);padding:2.5rem 2.5rem 2rem;
+}
+.ach-title{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;
+  color:#fff;text-align:center;margin-bottom:2rem;letter-spacing:.02em;}
+.ach-timeline{display:flex;flex-direction:column;gap:0;position:relative;}
+.ach-timeline::before{content:'';position:absolute;left:24px;top:24px;bottom:24px;
+  width:2px;background:linear-gradient(180deg,var(--coral),var(--leaf),var(--sky),var(--sun),var(--fern));
+  opacity:.4;border-radius:2px;}
+.ach-item{display:flex;gap:1.4rem;align-items:flex-start;padding:1rem 0;
+  position:relative;}
+.ach-future .ach-year{color:var(--sage) !important;}
+.ach-future .ach-text{opacity:.85;}
+.ach-dot{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:1.3rem;flex-shrink:0;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);border:2.5px solid rgba(255,255,255,.15);
+  z-index:1;}
+.ach-content{flex:1;padding:.35rem 0;}
+.ach-year{font-family:'Playfair Display',serif;font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--sand);margin-bottom:.3rem;}
+.ach-text{font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.75;}
+.ach-text strong{color:#fff;}
+
+/* ── CARBON TRACKER ── */
+.carbon-tracker{background:#fff;border-radius:var(--radius-lg);padding:1.8rem;
+  box-shadow:0 4px 24px rgba(45,106,79,.1);margin-top:2rem;
+  border-top:5px solid var(--fern);}
+.carbon-header{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;}
+.carbon-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;
+  color:var(--forest);margin-bottom:.2rem;}
+.carbon-header p{font-size:.81rem;color:var(--muted);}
+.carbon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.carbon-item{background:var(--parchment);border-radius:var(--radius);padding:1rem;
+  border-left:4px solid transparent;}
+.carbon-item.good{border-left-color:var(--leaf);}
+.carbon-item.moderate{border-left-color:var(--coral);}
+.carbon-icon{font-size:1.4rem;margin-bottom:.3rem;}
+.carbon-label{font-weight:700;font-size:.82rem;color:var(--bark);margin-bottom:.15rem;}
+.carbon-val{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;
+  color:var(--forest);margin-bottom:.4rem;}
+.carbon-bar{background:#e0e0e0;border-radius:10px;height:7px;overflow:hidden;}
+.carbon-fill{height:100%;border-radius:10px;transition:width .8s ease;}
+.comm-card-featured{border-bottom-color:var(--sun)!important;
+  background:linear-gradient(145deg,#fff,#fefce8);}
+.comm-card-featured h3{color:var(--bark);}
+
+/* ── CALLOUT SCHOOL ── */
+.callout-school{background:rgba(233,196,106,.08);border:1px solid rgba(233,196,106,.3);border-left:4px solid var(--sun);}
+.callout-school h4{color:var(--sun);}
+
+/* ── ACHIEVEMENTS TIMELINE ── */
+.achievements-wrap{
+  max-width:900px;margin:3rem auto 0;
+  background:rgba(255,255,255,.04);border-radius:var(--radius-lg);
+  border:1px solid rgba(82,183,136,.15);padding:2.5rem 2.5rem 2rem;
+}
+.ach-title{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;
+  color:#fff;text-align:center;margin-bottom:2rem;letter-spacing:.02em;}
+.ach-timeline{display:flex;flex-direction:column;position:relative;}
+.ach-timeline::before{content:'';position:absolute;left:23px;top:24px;bottom:24px;
+  width:2px;background:linear-gradient(180deg,var(--coral),var(--leaf),var(--sky),var(--sun),var(--fern));
+  opacity:.4;border-radius:2px;}
+.ach-item{display:flex;gap:1.4rem;align-items:flex-start;padding:1rem 0;position:relative;}
+.ach-future .ach-year{color:var(--sage)!important;}
+.ach-future .ach-text{opacity:.85;}
+.ach-dot{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:1.3rem;flex-shrink:0;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);border:2.5px solid rgba(255,255,255,.15);z-index:1;}
+.ach-content{flex:1;padding:.35rem 0;}
+.ach-year{font-family:'Playfair Display',serif;font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--sand);margin-bottom:.3rem;}
+.ach-text{font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.75;}
+.ach-text strong{color:#fff;}
+
+/* ── PRINT ── */
+@media print{
+  nav,#loc-bar,.hero,.emrg-banner,footer,.chat-wrapper,#chatbot,.hero-btns{display:none!important;}
+  body{background:#fff;color:#000;}section{padding:1rem 0;}
+}
+
+@media(max-width:960px){
+  .about-grid{grid-template-columns:1fr;}
+  .about-photo-side{display:flex;flex-direction:column;align-items:center;}
+  .badge1,.badge2,.badge3{display:none;}
+}
+@media(max-width:768px){.nav-links{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<div id="particles-host"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="logo">🌿 GOPAL
+    <div><span class="logo-sub">Guardian Of Planet And Life</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">👦 Shriyan</a>
+    <a href="#air">🌬️ Air</a>
+    <a href="#allergy">🌸 Pollen</a>
+    <a href="#water">💧 Water</a>
+    <a href="#seasonal">🤧 Seasonal</a>
+    <a href="#community">🤝 Community</a>
+    <a href="#clinics">🏥 Clinics</a>
+    <a href="#tips">✨ Tips</a>
+    <a href="#chatbot">🤖 Chat</a>
+  </div>
+</nav>
+
+<!-- ═══ LOCATION BAR ═══ -->
+<div id="loc-bar">
+  <span class="spinner"></span>
+  <span id="loc-text"> Detecting your location…</span>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-leaf-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">🌍 Environmental Health for Every Child</div>
+    <h1>G<span class="accent">O</span>PAL<br/><span style="font-size:.55em;font-style:italic;color:var(--sage)">🌿</span></h1>
+    <div class="hero-full-name">Guardian · Of · Planet · And · Life</div>
+    <div id="hero-live"><span class="spinner"></span>&nbsp; Loading live conditions for your area…</div>
+    <div class="hero-pills">
+      <div class="pill">🌿 Environmental Health</div>
+      <div class="pill">💧 Water Preservation</div>
+      <div class="pill">🌸 Pollen &amp; Allergies</div>
+      <div class="pill">😮‍💨 Asthma Awareness</div>
+      <div class="pill">🤧 Seasonal Illness</div>
+      <div class="pill">🔬 STEM Education</div>
+    </div>
+    <div class="hero-btns">
+      <a href="#about" class="btn btn-earth">Meet Shriyan 👦</a>
+      <a href="#air" class="btn btn-forest">My Air Quality 🌬️</a>
+      <a href="#chatbot" class="btn btn-outline">Ask GOPAL Bot 🤖</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT SHRIYAN ═══ -->
+<section id="about">
+  <div class="about-inner">
+    <span class="about-label">✦ The Story Behind GOPAL ✦</span>
+    <h2 class="about-title">Meet the <span>Young Activist</span> Who Built This</h2>
+    <div class="about-grid">
+      <!-- Photo -->
+      <div class="about-photo-side">
+        <div class="photo-frame">
+          <img src="data:image/jpeg;base64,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QSgkNMCyjnvl1LYEsAKg0AozOkM1DVgqC1pC5pi4lRiN5tJLThbM8XSasWACAlRe2uXTXVNZUgoIsANXNLm8zz+T0+Q9eufRdazpNgWClJbozqgzwO3m5Saol+gNYSwAgICLDnpk6XNKUgJQVRZQBKEsJpopLGZiWzPKTWFzz128/W61qXW88vRzmJYnOoLAELEHbhtvsl10yAAAAQJTzeL3eA9PXy+pddOfdI2M20lkNvPxPXx80mt4tlilBPoNTWJNQk1CEBACce/lPTYNJRKALYKlAFgqUtkq4nONc8TOFWYAag7a59d9dZtODWc8oEAIEsESPRvzd9drmy0BYAGULcU5eH3eI4d+dX09vFpfc8tjvnkNZqWVSUUAgWE//9oADAMBAAIAAwAAACHyjzzwAACBzyoILqL6pYNfvwAAIIIADzzz4AAAAADzzzzgEEDjzzyAAABzzyIIJar6pYNcOkAwIIIIDzz7zgAAAABTzziEEEADzzwAAATzzwIIIZb6pYPcEFb4IIIIBb7zzwAAAABTzwEEEEADTyAAATzzzwIIIIrar4NcEEIIIIIIJLzzzwgAAAADAAEEEAABTwAADTzzzwIIIIILbodtkCIIAAIIIrzzzygAAAAAAEAAAAABTgAATzzzzwIIIIf9Yf8AjTvzw4OCCCCQ8888MEAAAAAAABAAAQgAAU88888Gy/Dv/LC6SG2KXVf1w8uM80888IAAAAAAAAAEAAgAA88888+Web3r970kwoMMiOnF9HIU4U888oAAAAAAAAAAVJAAQ88888+C/LlL3iWYog8ao8qy11+gEQ8c84AAAAAAAAAAVpAAk8888cqG5tDzCAUooIoEUk4y/D51I8cc88AAAAAAAAAAU8As88++u+qnLjO3u0YM84o40okeqm7DH+QY8sAAAc88IAAAU8U8886iCSSdDr7GAHi2GCWy440MKcqi31jMU8AAE8888IEIU8M88+iCCCOXVh28CfB/b5/fo3bcwWU0q9f1c8AA888888MMU8888+CCCGhNLrK0igaWSdPPaZNXkmOSGaPgcoAU888888888888+qCCCCNbWfLEguaXzU7ebCK7FSwiyGT88oA8888888888A88+CCCCugz2zM5fdpYM1aNU9roCeIsmHA88oA8888888888C++iCCCDitiC0uLFIU9bIPBMoPT4ksSPHYc8oA8888888888C+6CCCCW4S4csJ0kA4/DzDy4g/LHGb+3StQ28AU88888888qCWiCCCb/iGEO6xkcQAv3XDHoUz/AD6mFirtAlvANPPPPPPPPKggggxnv/2DlFx+cQizifq8wIrall+tMwlaAluAHPPPPPPPPImggsssssylItGGWkj5vttFOGPhugUrV0owgvqAPPPPPPPPPAkhjigggtjENn3spreBvhY1J1migXiRfjrQlvqgNPPPPPPPPA0wggx3/wD8qZYsK0VZivEJaNk2x7bXDKPEgJb4ABzzzzzzzzwP/wD/AP8A/PPf8OecZzsIOR6bD73C6SEqiW9YoL74IJTzzzzzzzxf/wDzDDDDDDmAU+yao+bma+ElcL7USaav+MW+6CC888888888f/jDDDDDDHXznoQVJfSVrSPVpbt1RBhp5++8oAE888888888/wAzywwwwx3/AGJavbp6TgPsibCSlQRYkb7h77gABTzzzzzzzzz9ceNP/wD7DHq+LaBn3JoMBVt6Fj4nPC2Dm89hAAU8888888887X7zzz3zjDPBkqdFPjUbzugjUwv7T61U889BAE884w088888jXvDPf8A/wA8MMdMUfO9WAyVOcOHUwMNAUp73kEH33ygAgBTzzwP/wD/AP8A/wD/AP7w6wseM6a1ZDH9sz91CpNBc/uQQRfPPCAACANPPB+9/wD/ALzz3/rUHugpycY7WXnSPCabIQjPxBBF998oAAAAQA08XrD7zDDDT3/f/G8swW0+x+CMkz8Ls1jBBBF9995BBBAAAAAUfrDDDDDDDT//AIw3oCK5HG8/rDx600apTTfefYRQQQQAQQAAAP6wwwwwwww08ww8dmwwEDBHmrcwtkuNwjvEWknUiTSSSQQQQf6wwwwwzywwww36vaGsQE/cSKK/YQ0m+e93DPpkNffffbSQQf4wwz//AP8A/wCy/KeAdoNWnZGCKHZvXmR+jO9qPIAgScUcfffbTew33/8A/v8A3oR7EhtvdUdk2ugWgtOPQEPurY1treyZlNBBx999HD//AOx32DVgvTMdm1AThOPPAIDmaRBROrjncYAQVaUZSQUdfQ1//wDMWmdckiTW5fLgw2v4Y46NUX1blZ4IbMAmed2kEHU0EEGtfeN1G34t8HGI4U8XSB9uMfdtV28gA2GKnkfj0/t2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" alt="Shriyan Ghosh — Kid Environmental Activist &amp; GOPAL Founder" class="shriyan-photo"/>
+          <!-- Floating badges -->
+          <div class="badge-float badge1">
+            <div class="bf-icon">😮‍💨</div>
+            <div class="bf-text">Asthma Fighter<span class="bf-sub">Since age 2</span></div>
+          </div>
+          <div class="badge-float badge2">
+            <div class="bf-icon">🎵</div>
+            <div class="bf-text">Bansuri Player<span class="bf-sub">Indian flute</span></div>
+          </div>
+          <div class="badge-float badge3">
+            <div class="bf-icon">📹</div>
+            <div class="bf-text">Mini ExplorYT<span class="bf-sub">YouTube creator</span></div>
+          </div>
+        </div>
+        <div class="photo-caption">Shriyan Ghosh, Age 8 🌿</div>
+        <!-- Achievement row -->
+        <div class="achievement-row" style="margin-top:1.5rem;width:100%;">
+          <div class="ach-card">
+            <span class="ach-num">8</span>
+            <span class="ach-label">Years Old</span>
+          </div>
+          <div class="ach-card">
+            <span class="ach-num">3rd</span>
+            <span class="ach-label">Grade</span>
+          </div>
+          <div class="ach-card">
+            <span class="ach-num">6+</span>
+            <span class="ach-label">Yrs w/ Asthma</span>
+          </div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="about-text-side">
+        <div class="about-name-block">
+          <span class="name-label">🌿 Founder &amp; Creator of GOPAL</span>
+          <h2>Shriyan<br/>Ghosh</h2>
+        </div>
+        <blockquote class="about-quote">
+          "I've had asthma since I was 2 years old. I know how scary it feels when you can't breathe.
+          I built GOPAL so no kid has to feel alone — or uninformed — on a bad air quality day."
+        </blockquote>
+        <p class="about-bio">
+          Hi, I'm <strong>Shriyan Ghosh</strong> — a 3rd grader at <strong>Poplar Hill Elementary School</strong>
+          in Murfreesboro, Tennessee. I am Indian-American, and I love exploring the world through science,
+          music, and technology. I created <strong>GOPAL (Guardian Of Planet And Life)</strong> because I've
+          lived with <strong>asthma since I was just 2 years old</strong>, and I know how much air quality,
+          pollen levels, and environmental conditions affect kids like me every single day. Every child deserves
+          to know what's in their air — and what to do about it. 🌍
+        </p>
+        <!-- Fact grid -->
+        <div class="fact-grid">
+          <div class="fact-chip">
+            <div class="fc-icon">🏫</div>
+            <div>
+              <span class="fc-label">School</span>
+              <span class="fc-val">Poplar Hill Elementary<br/>Murfreesboro, TN · 3rd Grade</span>
+            </div>
+          </div>
+          <div class="fact-chip">
+            <div class="fc-icon">🎋</div>
+            <div>
+              <span class="fc-label">Music</span>
+              <span class="fc-val">Bansuri — Traditional Indian Bamboo Flute</span>
+            </div>
+          </div>
+          <div class="fact-chip">
+            <div class="fc-icon">🌏</div>
+            <div>
+              <span class="fc-label">Heritage</span>
+              <span class="fc-val">Indian-American<br/>Proud of both cultures</span>
+            </div>
+          </div>
+          <div class="fact-chip">
+            <div class="fc-icon">🔬</div>
+            <div>
+              <span class="fc-label">Passion</span>
+              <span class="fc-val">STEM, Environmental Science &amp; Kids' Health</span>
+            </div>
+          </div>
+        </div>
+        <!-- Asthma callout -->
+        <div class="callout callout-asthma">
+          <div class="c-icon">😮‍💨</div>
+          <div>
+            <h4>Living with Asthma Since Age 2</h4>
+            <p>Shriyan was diagnosed with asthma at just 2 years old. Managing pollen seasons, poor air quality
+            days, and inhaler emergencies has shaped his entire childhood. Instead of letting it hold him back,
+            Shriyan transformed his experience into <strong>GOPAL</strong> — real-time environmental health data
+            for every kid who breathes like him. He wants to help every asthmatic child stay safe, informed, and
+            empowered. 💚</p>
+          </div>
+        </div>
+        <!-- YouTube callout -->
+        <div class="callout callout-yt">
+          <div class="c-icon">📹</div>
+          <div>
+            <h4>YouTube: Mini ExplorYT 🎬</h4>
+            <p>Shriyan runs his own YouTube channel where he explores science, nature, and the world around him.
+            Every video is a step toward making kids more curious about our planet and the environment.
+            <a href="https://www.youtube.com/@Mini_ExplorYT" target="_blank">▶ Watch @Mini_ExplorYT</a></p>
+          </div>
+        </div>
+        <!-- STEM callout -->
+        <div class="callout callout-stem">
+          <div class="c-icon">🔬</div>
+          <div>
+            <h4>🚀 Founding a STEM Club at Poplar Hill Elementary!</h4>
+            <p>Shriyan is planning to launch a <strong>STEM Club</strong> at his school with the support of
+            faculty sponsor <strong>Ms. Courtney Smith</strong>. The club will focus on environmental science,
+            technology, coding, and sustainability — teaching kids to use STEM tools to solve real-world
+            problems, just like Shriyan did with GOPAL. Watch this space! 🌱</p>
+          </div>
+        </div>
+        <!-- School & District info -->
+        <div class="callout callout-school">
+          <div class="c-icon">🏫</div>
+          <div>
+            <h4>Poplar Hill Elementary · Rutherford County Schools, TN</h4>
+            <p>Shriyan is a proud student at <strong>Poplar Hill Elementary</strong>, part of
+            <strong>Rutherford County Schools</strong> — one of Tennessee's fastest-growing districts.
+            With faculty sponsor <strong>Ms. Courtney Smith</strong>, Shriyan is bringing GOPAL's
+            mission to classrooms through an upcoming <strong>STEM Club</strong>. 🌿</p>
+          </div>
+        </div>
+        <!-- CTAs -->
+        <div class="about-ctas">
+          <a href="https://www.youtube.com/@Mini_ExplorYT" target="_blank" class="cta-link cta-red">▶ Mini ExplorYT</a>
+          <a href="#air" class="cta-link cta-green">🌬️ Check My Air</a>
+          <a href="#chatbot" class="cta-link cta-blue">🤖 Ask GOPAL Bot</a>
+          <a href="#community" class="cta-link cta-green">🔬 STEM Club</a>
+        </div>
+      </div>
+    </div>
+    <!-- ── ACHIEVEMENTS TIMELINE ── -->
+    <div class="achievements-wrap fade-in">
+      <div class="ach-title">🏆 Shriyan's Journey &amp; Achievements</div>
+      <div class="ach-timeline">
+        <div class="ach-item">
+          <div class="ach-dot" style="background:var(--coral)">😮‍💨</div>
+          <div class="ach-content"><div class="ach-year">Age 2</div><div class="ach-text"><strong>Diagnosed with Asthma</strong> — A lifelong journey with breathing difficulties begins, sparking his mission to help every asthmatic kid around the world.</div></div>
+        </div>
+        <div class="ach-item">
+          <div class="ach-dot" style="background:var(--leaf)">🎋</div>
+          <div class="ach-content"><div class="ach-year">Age 5</div><div class="ach-text"><strong>Began learning the Bansuri</strong> — the traditional Indian bamboo flute, connecting to his Indian heritage through music, discipline, and breath control.</div></div>
+        </div>
+        <div class="ach-item">
+          <div class="ach-dot" style="background:var(--sky)">📹</div>
+          <div class="ach-content"><div class="ach-year">Age 7</div><div class="ach-text"><strong>Launched Mini ExplorYT</strong> — his own YouTube channel exploring science, nature, and curiosity for young learners everywhere on the planet.</div></div>
+        </div>
+        <div class="ach-item">
+          <div class="ach-dot" style="background:var(--sun)">🌍</div>
+          <div class="ach-content"><div class="ach-year">Age 8 — Now</div><div class="ach-text"><strong>Built GOPAL</strong> — Guardian Of Planet And Life — a live, location-aware environmental health platform for every kid on Earth. A 3rd grader making a real global difference! 🌿</div></div>
+        </div>
+        <div class="ach-item ach-future">
+          <div class="ach-dot" style="background:var(--fern)">🔬</div>
+          <div class="ach-content"><div class="ach-year">Coming Soon 🚀</div><div class="ach-text"><strong>STEM Club at Poplar Hill Elementary</strong> — with faculty sponsor <strong>Ms. Courtney Smith</strong>, Shriyan will empower classmates to use technology, coding, and science to protect our planet.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EMERGENCY ═══ -->
+<div class="container" style="padding:1.4rem 2rem 0;">
+  <div class="emrg-banner fade-in">
+    <div class="em-icon">🚨</div>
+    <div><h4>Breathing Emergency?</h4><p>Severe asthma attack or allergic reaction — act immediately.</p></div>
+    <div class="em-num">📞 911</div>
+  </div>
+</div>
+
+<!-- ═══ AIR QUALITY ═══ -->
+<section id="air">
+  <div class="container">
+    <div class="sec-header fade-in">
+      <span class="sec-kicker">🌬️ Real-time data for your city</span>
+      <div class="sec-title">Air Quality Dashboard</div>
+      <p class="sec-sub" id="air-sub">Live air quality for your location</p>
+    </div>
+    <div id="air-banner" class="alert-box fade-in" style="display:none"></div>
+    <div class="aqi-grid fade-in" id="aqi-cards">
+      <div class="aqi-card"><div class="aqi-label">Overall AQI</div><div class="aqi-val"><span class="spinner"></span></div></div>
+      <div class="aqi-card"><div class="aqi-label">PM2.5 μg/m³</div><div class="aqi-val">—</div></div>
+      <div class="aqi-card"><div class="aqi-label">PM10 μg/m³</div><div class="aqi-val">—</div></div>
+      <div class="aqi-card"><div class="aqi-label">🌡️ Temperature</div><div class="aqi-val">—</div></div>
+      <div class="aqi-card"><div class="aqi-label">💧 Humidity</div><div class="aqi-val">—</div></div>
+    </div>
+    <div class="charts-grid fade-in">
+      <div class="chart-card"><h3>📊 AQI — Last 24 Hours</h3><canvas id="aqiChart" height="200"></canvas></div>
+      <div class="chart-card"><h3>🔵 Pollutant Breakdown</h3><canvas id="pollutantChart" height="200"></canvas></div>
+      <div class="chart-card"><h3>🌡️ Temperature Forecast Today</h3><canvas id="tempChart" height="200"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WATER ═══ -->
+<section id="water">
+  <div class="container">
+    <div class="sec-header fade-in">
+      <span class="sec-kicker">💧 Conservation &amp; Awareness</span>
+      <div class="sec-title">Water Preservation</div>
+      <p class="sec-sub">Teaching kids to protect our most precious resource</p>
+    </div>
+    <div class="water-stats fade-in">
+      <div class="water-card"><div class="water-icon">🚿</div><h3>Daily Usage</h3><p>Average American uses 80–100 gallons daily. Small habit changes make a huge difference!</p><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div><div class="tip-badge">💡 Target: 50 gal/day</div></div>
+      <div class="water-card"><div class="water-icon">🌊</div><h3>Water Quality</h3><p>Municipal tap water is regularly EPA-tested. Most US water meets safe standards for families.</p><div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div><div class="tip-badge">✅ 88/100 — Typically Safe</div></div>
+      <div class="water-card"><div class="water-icon">🏭</div><h3>Pollution Reduction</h3><p>Community clean-up events and advocacy have measurably reduced local water pollution.</p><div class="progress-bar"><div class="progress-fill" style="width:60%;background:linear-gradient(90deg,var(--fern),var(--sun))"></div></div><div class="tip-badge">🎯 Goal: 40% by 2026</div></div>
+      <div class="water-card"><div class="water-icon">♻️</div><h3>Rainwater Harvesting</h3><p>Thousands of households harvest rainwater for gardens — join the movement!</p><div class="progress-bar"><div class="progress-fill" style="width:45%;background:linear-gradient(90deg,var(--sky),var(--water))"></div></div><div class="tip-badge">📈 +45% from last year</div></div>
+    </div>
+    <div class="charts-grid fade-in">
+      <div class="chart-card"><h3>💧 Water Usage by Activity</h3><canvas id="waterChart" height="200"></canvas></div>
+      <div class="chart-card"><h3>📉 Conservation Impact Over Time</h3><canvas id="conserveChart" height="200"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ALLERGY & POLLEN ═══ -->
+<section id="allergy">
+  <div class="container">
+    <div class="sec-header fade-in">
+      <span class="sec-kicker">🌸 Live allergen tracking</span>
+      <div class="sec-title">Pollen, Allergens &amp; Asthma</div>
+      <p class="sec-sub" id="pollen-sub">Live allergen data for your location</p>
+    </div>
+    <div id="pollen-banner" class="alert-box fade-in" style="display:none"></div>
+    <div class="pollen-grid fade-in" id="pollen-cards">
+      <div class="pollen-card"><div class="pollen-emoji">🌳</div><div class="pollen-name">Tree Pollen</div><div class="pollen-level level-none" id="p-tree"><span class="spinner"></span></div></div>
+      <div class="pollen-card"><div class="pollen-emoji">🌾</div><div class="pollen-name">Grass Pollen</div><div class="pollen-level level-none" id="p-grass">—</div></div>
+      <div class="pollen-card"><div class="pollen-emoji">🌿</div><div class="pollen-name">Weed Pollen</div><div class="pollen-level level-none" id="p-weed">—</div></div>
+      <div class="pollen-card"><div class="pollen-emoji">🍄</div><div class="pollen-name">Mold Risk</div><div class="pollen-level level-none" id="p-mold">—</div></div>
+      <div class="pollen-card"><div class="pollen-emoji">💨</div><div class="pollen-name">Wind Dust</div><div class="pollen-level level-none" id="p-dust">—</div></div>
+      <div class="pollen-card"><div class="pollen-emoji">🌬️</div><div class="pollen-name">Air Quality</div><div class="pollen-level level-none" id="p-aqi">—</div></div>
+    </div>
+    <div class="charts-grid fade-in">
+      <div class="chart-card"><h3>📈 Pollen Forecast — 7 Days</h3><canvas id="pollenChart" height="200"></canvas></div>
+      <div class="chart-card"><h3>😮‍💨 Asthma Trigger Sources</h3><canvas id="asthmaChart" height="200"></canvas></div>
+    </div>
+    <div class="allergy-tips fade-in" style="margin-top:2rem">
+      <div class="tip-card"><div class="tip-icon">😮‍💨</div><h4>Asthma Management</h4><ul><li>Keep rescue inhaler accessible at all times</li><li>Monitor AQI before outdoor activities</li><li>Use HEPA air purifiers at home</li><li>Avoid smoke and strong chemical odors</li><li>Follow your personalized asthma action plan</li></ul></div>
+      <div class="tip-card"><div class="tip-icon">🌸</div><h4>Pollen Defense for Kids</h4><ul><li>Check pollen forecast every morning</li><li>Keep windows closed on high-pollen days</li><li>Shower after outdoor play to remove pollen</li><li>Wear sunglasses to protect eyes outdoors</li><li>Antihistamines work best taken consistently</li></ul></div>
+      <div class="tip-card"><div class="tip-icon">🏠</div><h4>Indoor Air Quality</h4><ul><li>Change HVAC filters every 90 days</li><li>Vacuum with HEPA filter twice per week</li><li>Keep humidity below 50% to prevent mold</li><li>Wash bedding weekly in hot water</li><li>Use hypoallergenic mattress covers</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SEASONAL ═══ -->
+<section id="seasonal">
+  <div class="container">
+    <div class="sec-header fade-in">
+      <span class="sec-kicker">🤧 Know before it hits</span>
+      <div class="sec-title">Seasonal Illness Awareness</div>
+      <p class="sec-sub">Flu, RSV, colds &amp; more — what to watch for each season</p>
+    </div>
+    <div id="seasonal-alert" class="alert-box fade-in" style="display:none"></div>
+    <div class="season-tabs fade-in">
+      <button class="s-tab" id="tab-spring" onclick="showSeason('spring')">🌸 Spring</button>
+      <button class="s-tab" id="tab-summer" onclick="showSeason('summer')">☀️ Summer</button>
+      <button class="s-tab" id="tab-fall" onclick="showSeason('fall')">🍂 Fall</button>
+      <button class="s-tab" id="tab-winter" onclick="showSeason('winter')">❄️ Winter</button>
+    </div>
+    <div id="spring" class="season-content fade-in"><div class="illness-grid">
+      <div class="illness-card"><h4>🤧 Spring Allergies <span class="severity sev-mod">Moderate</span></h4><p>Tree and grass pollen peak in spring. Itchy eyes, sneezing, runny nose. Kids with asthma like Shriyan should track AQI daily and keep inhalers handy.</p></div>
+      <div class="illness-card"><h4>🤒 Common Cold <span class="severity sev-mild">Mild</span></h4><p>Cold viruses persist into early spring. Encourage 20-second handwashing. Contagious 1–2 days before symptoms appear.</p></div>
+      <div class="illness-card"><h4>👁️ Allergic Conjunctivitis <span class="severity sev-mild">Mild</span></h4><p>Pink, watery eyes from pollen. Cool compresses and antihistamine drops help. Avoid rubbing eyes — it worsens inflammation.</p></div>
+      <div class="illness-card"><h4>🫁 Asthma Flare-Ups <span class="severity sev-sev">Severe Risk</span></h4><p>Spring is peak asthma season. Ensure inhalers are at school and update the written asthma action plan each year with your pediatrician.</p></div>
+    </div></div>
+    <div id="summer" class="season-content fade-in"><div class="illness-grid">
+      <div class="illness-card"><h4>🌡️ Heat Exhaustion <span class="severity sev-sev">Severe Risk</span></h4><p>Kids overheat faster than adults. Watch for heavy sweating, weakness, nausea. Hydrate with water during outdoor play.</p></div>
+      <div class="illness-card"><h4>🦟 Mosquito-Borne Illness <span class="severity sev-mod">Moderate</span></h4><p>Use EPA-approved repellent, long sleeves at dusk, and eliminate standing water. West Nile risk rises in late summer.</p></div>
+      <div class="illness-card"><h4>🤒 Enterovirus D68 <span class="severity sev-sev">Severe Risk</span></h4><p>This summer virus causes severe respiratory illness especially in asthmatic children. Spreads by coughing and contaminated surfaces.</p></div>
+      <div class="illness-card"><h4>💧 Swimmer's Ear <span class="severity sev-mild">Mild</span></h4><p>Dry ears thoroughly after swimming. Never insert objects in the ear canal. See a doctor if pain develops after water exposure.</p></div>
+    </div></div>
+    <div id="fall" class="season-content fade-in"><div class="illness-grid">
+      <div class="illness-card"><h4>🤧 Influenza A <span class="severity sev-sev">Severe Risk</span></h4><p>Flu season begins in fall. Annual flu vaccine for all children 6 months+. High fever and sudden fatigue distinguish flu from a cold.</p></div>
+      <div class="illness-card"><h4>🍂 Ragweed Allergy <span class="severity sev-mod">Moderate</span></h4><p>One ragweed plant produces 1 billion pollen grains. Peaks August–October. Affects up to 75% of seasonal allergy sufferers.</p></div>
+      <div class="illness-card"><h4>🫁 RSV <span class="severity sev-sev">Severe Risk</span></h4><p>Most dangerous for infants under 2 and asthmatic kids. Watch for rapid breathing, flared nostrils, wheezing, and blue tint around lips.</p></div>
+      <div class="illness-card"><h4>🤒 Strep Throat <span class="severity sev-mod">Moderate</span></h4><p>Spreads fast in classrooms. Needs antibiotic treatment — don't delay to avoid complications like rheumatic fever.</p></div>
+    </div></div>
+    <div id="winter" class="season-content fade-in"><div class="illness-grid">
+      <div class="illness-card"><h4>❄️ Influenza B <span class="severity sev-sev">Severe Risk</span></h4><p>Winter flu peaks December–February. Influenza B tends to hit children harder. Antivirals work best within 48 hours of onset.</p></div>
+      <div class="illness-card"><h4>🤢 Norovirus <span class="severity sev-mod">Moderate</span></h4><p>Spreads rapidly in schools in winter. Severe vomiting/diarrhea causes dehydration. Keep kids home 48 hours after last symptom.</p></div>
+      <div class="illness-card"><h4>🫁 COVID-19 Variants <span class="severity sev-mod">Moderate</span></h4><p>Respiratory variants surge in winter. Kids with asthma take extra precautions and follow current CDC guidance.</p></div>
+      <div class="illness-card"><h4>👂 Ear Infections <span class="severity sev-mild">Mild-Mod</span></h4><p>Cold viruses frequently cause secondary ear infections. Watch for ear pain or fever that returns after a cold seemingly improves.</p></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══ COMMUNITY ═══ -->
+<section id="community">
+  <div class="container">
+    <div class="sec-header fade-in">
+      <span class="sec-kicker">🤝 Together we're stronger</span>
+      <div class="sec-title">Community Health &amp; Wellness</div>
+      <p class="sec-sub">Building healthier neighborhoods — one child at a time</p>
+    </div>
+    <div class="community-grid fade-in">
+      <div class="comm-card"><div class="comm-icon">🧹</div><h3>Clean-Up Events</h3><p>Monthly neighborhood clean-ups — pick up litter, plant trees, restore green spaces for healthier air.</p></div>
+      <div class="comm-card"><div class="comm-icon">📚</div><h3>Health Education</h3><p>Free workshops on asthma management, allergen awareness, and environmental health literacy at local schools.</p></div>
+      <div class="comm-card"><div class="comm-icon">🌱</div><h3>Community Gardens</h3><p>Teach kids where food comes from while improving green coverage and reducing urban heat islands.</p></div>
+      <div class="comm-card"><div class="comm-icon">🚴</div><h3>Active Commutes</h3><p>Walk &amp; bike-to-school programs cut car emissions near schools and improve daily physical activity.</p></div>
+      <div class="comm-card"><div class="comm-icon">💉</div><h3>Vaccination Drives</h3><p>Community flu shot clinics every October at local libraries, community centers, and schools.</p></div>
+      <div class="comm-card comm-card-featured"><div class="comm-icon">🔬</div><h3>Shriyan's STEM Club 🌟</h3><p><strong>Coming to Poplar Hill Elementary!</strong> With faculty sponsor <strong>Ms. Courtney Smith</strong>, Shriyan's STEM Club will teach kids coding, environmental science, and tech skills to solve real-world problems — just like GOPAL!</p></div>
+    </div>
+    <!-- Carbon Footprint Mini-Tracker -->
+    <div class="carbon-tracker fade-in">
+      <div class="carbon-header">
+        <span style="font-size:1.6rem">🌍</span>
+        <div>
+          <h3>Carbon Footprint Tracker — Kids' Daily Choices</h3>
+          <p>Every small action adds up! Here's how a typical school day affects our planet.</p>
+        </div>
+      </div>
+      <div class="carbon-grid">
+        <div class="carbon-item good"><div class="carbon-icon">🚶</div><div class="carbon-label">Walk to School</div><div class="carbon-val">0 kg CO₂</div><div class="carbon-bar"><div class="carbon-fill" style="width:5%;background:var(--leaf)"></div></div></div>
+        <div class="carbon-item good"><div class="carbon-icon">🥗</div><div class="carbon-label">Plant-Based Lunch</div><div class="carbon-val">0.5 kg CO₂</div><div class="carbon-bar"><div class="carbon-fill" style="width:15%;background:var(--leaf)"></div></div></div>
+        <div class="carbon-item moderate"><div class="carbon-icon">📱</div><div class="carbon-label">3hrs Screen Time</div><div class="carbon-val">0.8 kg CO₂</div><div class="carbon-bar"><div class="carbon-fill" style="width:25%;background:var(--sun)"></div></div></div>
+        <div class="carbon-item moderate"><div class="carbon-icon">🚗</div><div class="carbon-label">Car Ride (5 miles)</div><div class="carbon-val">2.1 kg CO₂</div><div class="carbon-bar"><div class="carbon-fill" style="width:55%;background:var(--coral)"></div></div></div>
+        <div class="carbon-item good"><div class="carbon-icon">♻️</div><div class="carbon-label">Recycle 1 Item</div><div class="carbon-val">-0.3 kg CO₂</div><div class="carbon-bar"><div class="carbon-fill" style="width:8%;background:var(--leaf)"></div></div></div>
+        <div class="carbon-item good"><div class="carbon-icon">🌳</div><div class="carbon-label">Plant a Tree</div><div class="carbon-val">-21 kg/yr CO₂</div><div class="carbon-bar"><div class="carbon-fill" style="width:100%;background:var(--fern)"></div></div></div>
+      </div>
+      <p style="font-size:.78rem;color:var(--muted);text-align:center;margin-top:1rem;">💡 <strong>Shriyan's tip:</strong> Walk or bike to school, pack a veggie lunch, and plant something green — every choice counts for the planet! 🌿</p>
+    </div>
+    <div class="wellness-progress fade-in">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;margin-bottom:1.2rem;text-align:center;color:var(--forest)">🌟 Community Wellness Tracker</h3>
+      <div class="wellness-item"><div class="w-icon">💉</div><div class="w-info"><div class="w-name">Flu Vaccination Rate — School-age Children</div><div class="wellness-bar"><div class="wellness-fill" style="width:72%;background:linear-gradient(90deg,var(--leaf),var(--mint))"></div></div></div><div class="wellness-pct">72%</div></div>
+      <div class="wellness-item"><div class="w-icon">🏃</div><div class="w-info"><div class="w-name">Kids Meeting Daily Activity Goals</div><div class="wellness-bar"><div class="wellness-fill" style="width:58%;background:linear-gradient(90deg,var(--sun),var(--sand))"></div></div></div><div class="wellness-pct">58%</div></div>
+      <div class="wellness-item"><div class="w-icon">💧</div><div class="w-info"><div class="w-name">Households Practicing Water Conservation</div><div class="wellness-bar"><div class="wellness-fill" style="width:64%;background:linear-gradient(90deg,var(--sky),var(--water))"></div></div></div><div class="wellness-pct">64%</div></div>
+      <div class="wellness-item"><div class="w-icon">🌳</div><div class="w-info"><div class="w-name">Green Space Coverage in Neighborhood</div><div class="wellness-bar"><div class="wellness-fill" style="width:43%;background:linear-gradient(90deg,var(--forest),var(--leaf))"></div></div></div><div class="wellness-pct">43%</div></div>
+      <div class="wellness-item"><div class="w-icon">😷</div><div class="w-info"><div class="w-name">Asthmatic Kids with Action Plans at School</div><div class="wellness-bar"><div class="wellness-fill" style="width:81%;background:linear-gradient(90deg,var(--coral),var(--sand))"></div></div></div><div class="wellness-pct">81%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CLINICS ═══ -->
+<section id="clinics">
+  <div class="container">
+    <div class="sec-header fade-in">
+      <span class="sec-kicker">🏥 Location-aware clinic finder</span>
+      <div class="sec-title">Urgent Care &amp; Clinics Near You</div>
+      <p class="sec-sub" id="clinic-sub">Finding clinics for your location…</p>
+    </div>
+    <div class="map-container fade-in">
+      <div class="map-header">
+        <span style="font-size:1.3rem">📍</span>
+        <h3 id="map-title">Your Area — Clinic Map</h3>
+        <span style="margin-left:auto;font-size:.76rem;opacity:.85">🔵 Pediatric | 🔴 Urgent | 🟢 Allergy</span>
+      </div>
+      <div class="map-body" id="clinic-map">
+        <div class="map-overlay"></div>
+        <div class="map-ph-text"><span class="spinner"></span> Loading map…</div>
+      </div>
+    </div>
+    <div class="clinic-list fade-in" id="clinic-list">
+      <div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--muted)"><span class="spinner"></span> Loading clinics…</div>
+    </div>
+    <div class="alert-box fade-in" style="margin-top:1.3rem">
+      <span style="font-size:1.2rem">⚠️</span>
+      <div><strong style="font-family:'Playfair Display',serif">Important:</strong> Always call ahead to confirm hours. Click cards to open in Google Maps. For emergencies, always call <strong>911</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TIPS ═══ -->
+<section id="tips">
+  <div class="container">
+    <div class="sec-header fade-in">
+      <span class="sec-kicker">✨ Shriyan-approved healthy habits</span>
+      <div class="sec-title">Seasonal Care Tips for Kids</div>
+      <p class="sec-sub">Simple, fun habits that keep kids healthy all year long 🌿</p>
+    </div>
+    <div class="tips-grid fade-in">
+      <div class="tip-big-card"><div class="t-emoji">🌸</div><h3>Spring Wellness</h3><ul><li>Check daily pollen forecast before heading outside</li><li>Rinse nasal passages with saline on high-pollen days</li><li>Change clothes after outdoor play</li><li>Start allergy medicine before symptoms peak</li><li>Keep windows shut on dry, windy mornings</li></ul></div>
+      <div class="tip-big-card"><div class="t-emoji">☀️</div><h3>Summer Safety</h3><ul><li>Drink 6–8 glasses of water during outdoor activities</li><li>Apply SPF 30+ sunscreen every 2 hours</li><li>Play outdoors in early morning or late evening</li><li>Use mosquito repellent with DEET or picaridin</li><li>Never leave kids in parked cars, even briefly</li></ul></div>
+      <div class="tip-big-card"><div class="t-emoji">🍂</div><h3>Fall Prep</h3><ul><li>Get flu shots by end of October</li><li>Stock medicine cabinet: antihistamines, saline, fever reducer</li><li>Update asthma action plan with school nurse</li><li>Teach 20-second handwashing before/after school</li><li>Wear jackets — cold can suppress immunity</li></ul></div>
+      <div class="tip-big-card"><div class="t-emoji">❄️</div><h3>Winter Health</h3><ul><li>Use a humidifier (40–50%) to prevent dry airways</li><li>Stay home when sick — protect your classmates!</li><li>Cover mouth/nose with elbow when sneezing</li><li>Bundle up in layers for outdoor winter activities</li><li>Boost immunity with fruits, veggies, and good sleep</li></ul></div>
+      <div class="tip-big-card"><div class="t-emoji">💚</div><h3>Daily Habits</h3><ul><li>Wash hands before meals and after school</li><li>Get 9–11 hours of sleep every night</li><li>Eat a rainbow of fruits and vegetables daily</li><li>60 minutes of physical activity every day</li><li>Limit screen time — prioritize outdoor play!</li></ul></div>
+      <div class="tip-big-card"><div class="t-emoji">🌍</div><h3>Eco-Healthy Kids</h3><ul><li>Walk or bike instead of driving when possible</li><li>Turn off lights and electronics when not in use</li><li>Plant a small herb garden — great for air quality!</li><li>Sort recycling as a family — make it a game</li><li>Choose reusable water bottles over plastic</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHATBOT ═══ -->
+<section id="chatbot">
+  <div class="container">
+    <div class="sec-header fade-in chat-wrap-title">
+      <span class="sec-kicker">🤖 Powered by Shriyan's live local data</span>
+      <div class="sec-title">Ask GOPAL Bot</div>
+      <p class="sec-sub">Your AI health companion for kids, teens &amp; parents — answers personalized to your city</p>
+    </div>
+    <div class="chat-wrapper fade-in">
+      <div class="chat-box">
+        <div class="chat-header">
+          <div class="chat-avatar">🌿</div>
+          <div class="chat-header-info">
+            <h3>GOPAL — Shriyan's Health Assistant</h3>
+            <p id="chat-loc">Personalizing with your live local data…</p>
+          </div>
+          <div class="chat-status"></div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot"><div class="msg-avatar">🌿</div><div class="msg-bubble">Hi! 👋 I'm <strong>GOPAL</strong> — created by <strong>Shriyan Ghosh</strong>, a 3rd grader with asthma who wants every kid to breathe easier and live healthier! I use your live local data to answer questions about air quality, pollen, asthma, seasonal illness, and water health. 🌿</div></div>
+          <div class="msg bot"><div class="msg-avatar">🌿</div><div class="msg-bubble" id="bot-init">📍 <em>Loading live local data…</em></div></div>
+        </div>
+        <div class="quick-replies">
+          <button class="qr-btn" onclick="sendQ('What is the air quality like right now?')">🌬️ My AQI</button>
+          <button class="qr-btn" onclick="sendQ('What is the pollen level today?')">🌸 Pollen Today</button>
+          <button class="qr-btn" onclick="sendQ('How do I know if my child has allergies vs a cold?')">🤧 Allergies vs Cold</button>
+          <button class="qr-btn" onclick="sendQ('Give me asthma emergency tips')">😮‍💨 Asthma Emergency</button>
+          <button class="qr-btn" onclick="sendQ('What are the best ways to save water with kids?')">💧 Save Water</button>
+          <button class="qr-btn" onclick="sendQ('When should I take my child to urgent care for flu?')">🏥 Flu &amp; Urgent Care</button>
+          <button class="qr-btn" onclick="sendQ('Tell me about Shriyan Ghosh')">👦 About Shriyan</button>
+        </div>
+        <div class="chat-input-area">
+          <input class="chat-input" id="chatInput" placeholder="Ask about your local air, pollen, or kids' health…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+          <button class="chat-send" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="footer-logo">🌿 GOPAL</div>
+    <div class="footer-by">Created with ❤️ by Shriyan Ghosh, Age 8 · Poplar Hill Elementary · Murfreesboro, TN</div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>👦 Shriyan's World</h4>
+        <a href="#about">His Story &amp; Mission</a>
+        <a href="https://www.youtube.com/@Mini_ExplorYT" target="_blank">▶ Mini ExplorYT YouTube</a>
+        <a href="#about">🎋 Bansuri Flute Player</a>
+        <a href="#community">🔬 STEM Club · Ms. Courtney Smith</a>
+      </div>
+      <div class="footer-col">
+        <h4>🌬️ Air &amp; Environment</h4>
+        <a href="#air">Live Air Quality Index</a>
+        <a href="#allergy">Allergen &amp; Pollen Tracker</a>
+        <a href="#water">Water Preservation</a>
+        <a href="#seasonal">Seasonal Illness Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>🤝 Community</h4>
+        <a href="#community">Wellness Tracker</a>
+        <a href="#community">STEM for Earth Club</a>
+        <a href="#clinics">Find a Clinic</a>
+        <a href="#clinics">Urgent Care Map</a>
+      </div>
+      <div class="footer-col">
+        <h4>📞 Emergency</h4>
+        <a href="#">🚨 Emergency: 911</a>
+        <a href="#">☎️ Poison Control: 1-800-222-1222</a>
+        <a href="#clinics">🏥 Find Nearest Clinic</a>
+        <a href="#">😮‍💨 Asthma Helpline</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 GOPAL — Guardian Of Planet And Life | Created by <strong>Shriyan Ghosh</strong>, Age 8, 3rd Grade · Poplar Hill Elementary · Rutherford County Schools, Murfreesboro, TN |
+      STEM Club Faculty Sponsor: Ms. Courtney Smith | YouTube: <a href="https://www.youtube.com/@Mini_ExplorYT" target="_blank" style="color:var(--sage)">@Mini_ExplorYT</a> |
+      Live data: Open-Meteo (Air, Weather, Pollen) · OpenStreetMap Nominatim · ipapi.co |
+      For general health awareness only — always consult a licensed healthcare professional.
+    </div>
+  </div>
+</footer>
+
+<script>
+// ═════════════════════════════════════════════════════
+//  GOPAL — LIVE LOCATION-AWARE ENGINE
+//  Created by Shriyan Ghosh | Works for any city worldwide
+// ═════════════════════════════════════════════════════
+
+// Spawn floating leaf particles
+(()=>{
+  const host=document.querySelector('.hero');
+  const emojis=['🍃','🌿','🍀','🌱','✨'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.cssText=`left:${Math.random()*100}%;font-size:${.8+Math.random()*1.2}rem;
+      animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s;opacity:.5;`;
+    host.appendChild(p);
+  }
+})();
+
+const G={lat:null,lon:null,city:'',state:'',country:''};
+const L={aqi:0,pm25:0,pm10:0,no2:0,o3:0,temp:0,humidity:0,wind:0,precip:0,
+         weatherCode:0,treePollen:0,grassPollen:0,weedPollen:0,
+         aqiHistory:[],tempHistory:[],pollenForecast:[]};
+
+async function getLocation(){
+  return new Promise(resolve=>{
+    if(!navigator.geolocation){setDef();resolve();return;}
+    navigator.geolocation.getCurrentPosition(
+      async pos=>{G.lat=pos.coords.latitude;G.lon=pos.coords.longitude;await revGeo();resolve();},
+      async()=>{await ipGeo();resolve();},{timeout:7000,maximumAge:300000});
+  });
+}
+async function revGeo(){
+  try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${G.lat}&lon=${G.lon}&format=json&accept-language=en`);
+    const d=await r.json();const a=d.address||{};
+    G.city=a.city||a.town||a.village||a.county||'';
+    G.state=a.state_code||a.state||'';
+    G.country=a.country_code?.toUpperCase()||a.country||'';}catch{}
+}
+async function ipGeo(){
+  try{const r=await fetch('https://ipapi.co/json/');const d=await r.json();
+    G.lat=d.latitude;G.lon=d.longitude;G.city=d.city||'';G.state=d.region_code||'';G.country=d.country_code||'';}
+  catch{setDef();}
+}
+function setDef(){G.lat=35.8456;G.lon=-86.3903;G.city='Murfreesboro';G.state='TN';G.country='US';}
+
+async function fetchAQ(){
+  const d=await(await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${G.lat}&longitude=${G.lon}&current=pm2_5,pm10,us_aqi,nitrogen_dioxide,ozone&hourly=us_aqi&timezone=auto&past_days=1&forecast_days=0`)).json();
+  const c=d.current||{};
+  L.aqi=Math.round(c.us_aqi||0);L.pm25=Math.round(c.pm2_5||0);L.pm10=Math.round(c.pm10||0);
+  L.no2=Math.round(c.nitrogen_dioxide||0);L.o3=Math.round(c.ozone||0);
+  const hrs=d.hourly?.us_aqi||[],times=d.hourly?.time||[];
+  L.aqiHistory=times.slice(-24).map((t,i)=>({
+    label:new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),
+    v:Math.round(hrs[hrs.length-24+i]||0)}));
+}
+async function fetchWeather(){
+  const d=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${G.lat}&longitude=${G.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code&hourly=temperature_2m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=1`)).json();
+  const c=d.current||{};
+  L.temp=Math.round(c.temperature_2m||0);L.humidity=Math.round(c.relative_humidity_2m||0);
+  L.wind=Math.round(c.wind_speed_10m||0);L.precip=c.precipitation||0;L.weatherCode=c.weather_code||0;
+  const ht=d.hourly?.time||[],hv=d.hourly?.temperature_2m||[];
+  L.tempHistory=ht.slice(0,24).map((t,i)=>({
+    label:new Date(t).toLocaleTimeString([],{hour:'2-digit'}),v:Math.round(hv[i]||0)}));
+}
+async function fetchPollen(){
+  try{const d=await(await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${G.lat}&longitude=${G.lon}&current=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,ragweed_pollen&hourly=alder_pollen,birch_pollen,grass_pollen,ragweed_pollen,mugwort_pollen&timezone=auto&forecast_days=7`)).json();
+    const c=d.current||{};
+    L.treePollen=Math.round((c.birch_pollen||0)+(c.alder_pollen||0));
+    L.grassPollen=Math.round(c.grass_pollen||0);
+    L.weedPollen=Math.round((c.ragweed_pollen||0)+(c.mugwort_pollen||0));
+    const times=d.hourly?.time||[],bp=d.hourly?.birch_pollen||[],ap=d.hourly?.alder_pollen||[],
+          gp=d.hourly?.grass_pollen||[],rp=d.hourly?.ragweed_pollen||[],mp=d.hourly?.mugwort_pollen||[];
+    const days={};
+    times.forEach((t,i)=>{const day=t.split('T')[0];if(!days[day])days[day]={tree:0,grass:0,weed:0};
+      days[day].tree=Math.max(days[day].tree,(bp[i]||0)+(ap[i]||0));
+      days[day].grass=Math.max(days[day].grass,gp[i]||0);
+      days[day].weed=Math.max(days[day].weed,(rp[i]||0)+(mp[i]||0));});
+    L.pollenForecast=Object.entries(days).slice(0,7).map(([d,v])=>({
+      label:new Date(d+'T12:00:00').toLocaleDateString([],{weekday:'short',month:'numeric',day:'numeric'}),
+      tree:Math.round(v.tree),grass:Math.round(v.grass),weed:Math.round(v.weed)}));
+  }catch{L.treePollen=0;L.grassPollen=0;L.weedPollen=0;L.pollenForecast=[];}
+}
+
+const aqiI=v=>v<=50?{t:'Good ✅',cls:'good',col:'#2d6a4f'}:v<=100?{t:'Moderate ⚠️',cls:'moderate',col:'#78350f'}:v<=150?{t:'Unhealthy ⚠️',cls:'unhealthy',col:'#9a3412'}:{t:'Very Unhealthy 🚨',cls:'unhealthy',col:'#7f1d1d'};
+const polI=v=>v==null?{t:'—',cls:'level-none'}:v==0?{t:'None ✅',cls:'level-none'}:v<=10?{t:'Low ✅',cls:'level-low'}:v<=50?{t:'Moderate ⚠️',cls:'level-med'}:v<=200?{t:'High 🔴',cls:'level-high'}:{t:'Very High 🟣',cls:'level-vhigh'};
+const wE=c=>c==0?'☀️':c<=3?'⛅':c<=49?'🌫️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌦️':'⛈️';
+const season=()=>{const m=new Date().getMonth();return m>=2&&m<=4?'spring':m>=5&&m<=7?'summer':m>=8&&m<=10?'fall':'winter';};
+const loc=()=>G.city&&G.state?`${G.city}, ${G.state}`:G.city?`${G.city}, ${G.country}`:`${G.lat?.toFixed(2)}, ${G.lon?.toFixed(2)}`;
+
+function renderLocBar(){
+  const now=new Date().toLocaleString([],{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('loc-bar').innerHTML=`<span class="live-badge"><span class="live-dot"></span>LIVE</span>&nbsp; 📍 <strong>${loc()}</strong> &nbsp;·&nbsp; ${now} &nbsp;·&nbsp; <span style="opacity:.6">Open-Meteo · OpenStreetMap</span>`;
+}
+function renderHero(){
+  const a=aqiI(L.aqi);
+  document.getElementById('hero-live').innerHTML=`📍 <strong>${loc()}</strong> &nbsp;|&nbsp; ${wE(L.weatherCode)} <strong>${L.temp}°F</strong> &nbsp;|&nbsp; 🌬️ AQI <strong style="color:${L.aqi<=100?'#74c69d':'#fca5a5'}">${L.aqi} — ${a.t}</strong> &nbsp;|&nbsp; 💧 <strong>${L.humidity}%</strong> humidity &nbsp;|&nbsp; 🌳 Tree pollen: <strong>${polI(L.treePollen).t}</strong>`;
+  document.getElementById('chat-loc').textContent=`Live data for ${loc()} — ask me anything!`;
+  document.getElementById('bot-init').innerHTML=`📍 <strong>${loc()}</strong> snapshot:<br/>🌬️ AQI <strong>${L.aqi}</strong> · 🌡️ <strong>${L.temp}°F</strong> · 💧 <strong>${L.humidity}%</strong> humidity · 🌳 Tree pollen: <strong>${polI(L.treePollen).t.replace(/\W/g,' ').trim()}</strong><br/><em style="font-size:.78rem;opacity:.75">Created by Shriyan Ghosh — age 8, asthma fighter 🌿</em>`;
+}
+function renderAQI(){
+  const a=aqiI(L.aqi);
+  document.getElementById('aqi-cards').innerHTML=[
+    {lbl:'Overall AQI',val:L.aqi,col:a.col,s:a.t,cls:a.cls,n:`${loc()} · ≤50 ideal for kids`},
+    {lbl:'PM2.5 μg/m³',val:L.pm25,col:L.pm25<=12?'#2d6a4f':L.pm25<=35?'#78350f':'#7f1d1d',s:L.pm25<=12?'Good ✅':L.pm25<=35?'Moderate ⚠️':'Unhealthy 🚨',cls:L.pm25<=12?'good':L.pm25<=35?'moderate':'unhealthy',n:'Fine particles — most dangerous for asthmatic kids'},
+    {lbl:'PM10 μg/m³',val:L.pm10,col:'#457b9d',s:L.pm10<=54?'Good ✅':'Moderate ⚠️',cls:L.pm10<=54?'good':'moderate',n:'Coarser particles from dust and pollen'},
+    {lbl:`${wE(L.weatherCode)} Temperature`,val:`${L.temp}°F`,col:'#9a3412',s:`Wind ${L.wind} mph`,cls:'moderate',n:`Humidity ${L.humidity}% · Precip ${L.precip}"`},
+    {lbl:'💧 Humidity %',val:L.humidity,col:'#457b9d',s:L.humidity>60?'High — Mold Risk':'Comfortable ✅',cls:L.humidity>60?'moderate':'good',n:'Keep indoor humidity 40–50% to limit mold & dust mites'}
+  ].map(c=>`<div class="aqi-card" style="border-top-color:${c.col}"><div class="aqi-label">${c.lbl}</div><div class="aqi-val" style="color:${c.col}">${c.val}</div><div class="aqi-status ${c.cls}">${c.s}</div><p style="font-size:.7rem;color:var(--muted);margin-top:.35rem">${c.n}</p></div>`).join('');
+  const b=document.getElementById('air-banner');b.style.display='flex';
+  b.innerHTML=`<span>🟢</span><div><strong style="font-family:'Playfair Display',serif">LIVE — ${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</strong><br/><span style="font-size:.79rem;color:var(--muted)">📍 ${loc()} · AQI ${L.aqi} · ${L.temp}°F · ${L.humidity}% humidity · Wind ${L.wind} mph · Open-Meteo API</span></div>`;
+  document.getElementById('air-sub').textContent=`Live air quality — ${loc()}`;
+}
+function renderPollen(){
+  const moldRisk=L.humidity>70?60:L.humidity>50?20:5;
+  const dustRisk=L.wind>20?60:L.wind>10?25:8;
+  [['p-tree',L.treePollen],['p-grass',L.grassPollen],['p-weed',L.weedPollen],
+   ['p-mold',moldRisk],['p-dust',dustRisk],['p-aqi',L.aqi]].forEach(([id,v])=>{
+    const el=document.getElementById(id);if(!el)return;
+    const pi=polI(v);el.textContent=pi.t;el.className=`pollen-level ${pi.cls}`;
+  });
+  const b=document.getElementById('pollen-banner');b.style.display='flex';
+  b.innerHTML=`<span>🌸</span><div><strong style="font-family:'Playfair Display',serif">LIVE POLLEN — ${loc()}</strong><br/><span style="font-size:.79rem;color:var(--muted)">🌳 Tree: ${polI(L.treePollen).t.replace(/\W/g,' ').trim()} · 🌾 Grass: ${polI(L.grassPollen).t.replace(/\W/g,' ').trim()} · 🌿 Weed: ${polI(L.weedPollen).t.replace(/\W/g,' ').trim()} · Humidity ${L.humidity}% (mold indicator) · Open-Meteo</span></div>`;
+  document.getElementById('pollen-sub').textContent=`Live allergen data — ${loc()}`;
+}
+function renderSeasonal(){
+  const s=season();document.getElementById('tab-'+s)?.classList.add('active');showSeason(s);
+  const msgs={spring:`🌸 <strong>Spring</strong> in ${loc()}. Tree pollen is the primary allergen — Shriyan's toughest season! Asthma flare-up risk is highest. AQI: ${L.aqi} · Temp: ${L.temp}°F`,summer:`☀️ <strong>Summer</strong> in ${loc()}. Heat exhaustion risk elevated. Monitor AQI on hot days — high temps spike ozone. ${L.temp}°F · AQI: ${L.aqi}`,fall:`🍂 <strong>Fall</strong> in ${loc()}. Ragweed pollen peaks now. Flu season beginning — get vaccinated! AQI: ${L.aqi}`,winter:`❄️ <strong>Winter</strong> in ${loc()}. Flu and RSV most active. Use a humidifier, keep kids hydrated. ${L.temp}°F · AQI: ${L.aqi}`};
+  const b=document.getElementById('seasonal-alert');b.style.display='flex';
+  b.innerHTML=`<span style="font-size:1.2rem">${s==='spring'?'🌸':s==='summer'?'☀️':s==='fall'?'🍂':'❄️'}</span><div><strong style="font-family:'Playfair Display',serif">Today's Seasonal Alert — ${loc()}</strong><br/><span style="font-size:.81rem;color:var(--muted)">${msgs[s]}</span></div>`;
+}
+function renderClinics(){
+  const l=loc(),city=G.city||'your city',state=G.state||'';
+  document.getElementById('clinic-sub').textContent=`Showing clinics for ${l} — click to open in Google Maps`;
+  document.getElementById('map-title').textContent=`${l} — Clinic Map`;
+  document.getElementById('clinic-map').innerHTML=`<div class="map-overlay"></div><div class="map-pin" style="left:27%;top:37%"><div class="pin-label">Pediatric Urgent Care</div><div class="pin-dot" style="background:#e76f51"><span>🚨</span></div></div><div class="map-pin" style="left:52%;top:30%"><div class="pin-label">Children's Hospital</div><div class="pin-dot" style="background:#457b9d"><span>🏥</span></div></div><div class="map-pin" style="left:68%;top:52%"><div class="pin-label">Allergy Clinic</div><div class="pin-dot" style="background:#52b788"><span>🌸</span></div></div><div class="map-pin" style="left:40%;top:65%"><div class="pin-label">Pediatrician</div><div class="pin-dot" style="background:#457b9d"><span>👶</span></div></div><div class="map-pin" style="left:75%;top:68%"><div class="pin-label">Asthma Specialist</div><div class="pin-dot" style="background:#7d4e24"><span>😮‍💨</span></div></div><div class="map-ph-text" style="position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);font-size:.78rem;">🗺️ ${l} &nbsp;·&nbsp; Click clinic cards below for directions</div>`;
+  const isMBO=state==='TN'&&/murfreesboro|smyrna|lavergne/i.test(city);
+  const isNSH=state==='TN'&&/nashville|brentwood|antioch|madison/i.test(city);
+  let html='';
+  if(isMBO){html=`<div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2249+Medical+Center+Pkwy+Murfreesboro+TN','_blank')" style="cursor:pointer"><div class="clinic-icon">🚨</div><div><h4>UrgiKids Pediatric Urgent Care</h4><p>📍 2249 Medical Center Pkwy, Murfreesboro, TN<br/>⭐ 4.7/5 · After-hours, croup, x-ray · (629) 219-2767</p><span class="clinic-open">🟢 Mon–Fri 3–11pm · Sat–Sun 9am–9pm</span></div></div><div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2102+W+Northfield+Blvd+Murfreesboro+TN','_blank')" style="cursor:pointer"><div class="clinic-icon">🏥</div><div><h4>Vanderbilt Children's Urgent Care</h4><p>📍 2102 W Northfield Blvd, Murfreesboro, TN<br/>👩‍⚕️ Vanderbilt pediatricians · (615) 895-0404</p><span class="clinic-open">🟢 7 Days · 9am–9pm</span></div></div><div class="clinic-card" onclick="window.open('https://maps.google.com/?q=1272+Garrison+Dr+Murfreesboro+TN','_blank')" style="cursor:pointer"><div class="clinic-icon">🌸</div><div><h4>MMC Allergy, Asthma &amp; Immunology</h4><p>📍 1272 Garrison Dr, Murfreesboro, TN<br/>⭐ 4.4/5 · Needle-free allergy testing · (615) 278-7600</p><span class="clinic-open">🟢 Mon–Fri · 8am–5pm</span></div></div><div class="clinic-card" onclick="window.open('https://maps.google.com/?q=206+Fortress+Blvd+Murfreesboro+TN','_blank')" style="cursor:pointer"><div class="clinic-icon">😮‍💨</div><div><h4>Allergy &amp; Asthma Center, P.C.</h4><p>📍 206 Fortress Blvd, Murfreesboro, TN · (615) 895-6500</p><span class="clinic-open">🟢 Mon/Thu 8am–6pm</span></div></div><div class="clinic-card" onclick="window.open('https://maps.google.com/?q=1700+Medical+Center+Pkwy+Murfreesboro+TN','_blank')" style="cursor:pointer"><div class="clinic-icon">🏨</div><div><h4>Saint Thomas Rutherford Hospital ER</h4><p>📍 1700 Medical Center Pkwy, Murfreesboro, TN · (615) 396-4100</p><span class="clinic-open">🔴 Emergency · 24/7</span></div></div>`;}
+  else if(isNSH){html=`<div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2200+Childrens+Way+Nashville+TN','_blank')" style="cursor:pointer;border-left-color:#457b9d"><div class="clinic-icon">🏥</div><div><h4>Monroe Carell Jr. Children's at Vanderbilt</h4><p>📍 2200 Children's Way, Nashville, TN · #1 in TN · (615) 936-1000</p><span class="clinic-open" style="background:#dbeafe;color:#1e40af">🔴 Emergency · 24/7</span></div></div><div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2220+Patterson+St+Nashville+TN','_blank')" style="cursor:pointer;border-left-color:#e76f51"><div class="clinic-icon">🚨</div><div><h4>TriStar Centennial Children's ER</h4><p>📍 2220 Patterson St, Nashville, TN · (615) 342-7337</p><span class="clinic-open">🔴 Emergency · 24/7</span></div></div><div class="clinic-card" onclick="window.open('https://maps.google.com/?q=719+Thompson+Ln+Nashville+TN','_blank')" style="cursor:pointer;border-left-color:#52b788"><div class="clinic-icon">🌸</div><div><h4>Vanderbilt Children's Allergy &amp; Immunology</h4><p>📍 719 Thompson Ln #36300, Nashville, TN · (615) 936-5697</p><span class="clinic-open">🟢 Mon–Fri · 8am–4:30pm</span></div></div><div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2611+West+End+Ave+Nashville+TN','_blank')" style="cursor:pointer;border-left-color:#7d4e24"><div class="clinic-icon">😮‍💨</div><div><h4>Vanderbilt ASAP — Asthma, Sinus &amp; Allergy</h4><p>📍 2611 West End Ave #210, Nashville, TN · (615) 936-2727</p><span class="clinic-open">🟢 Mon–Thu 7:30am–5pm</span></div></div><div class="clinic-card" onclick="window.open('https://maps.google.com/?q=4322+Harding+Pike+Nashville+TN','_blank')" style="cursor:pointer"><div class="clinic-icon">👶</div><div><h4>Children's Clinic of Nashville</h4><p>📍 4322 Harding Pike #313, Nashville, TN · (615) 297-9541</p><span class="clinic-open">🟢 Mon–Fri 8am–5pm · Sat 9–11am</span></div></div>`;}
+  else{const q=encodeURIComponent(`${city}${state?' '+state:''}`);html=[{icon:'🚨',t:'Pediatric Urgent Care',s:'pediatric+urgent+care',n:'Walk-in urgent care for children',bc:'var(--coral)'},{icon:'🏥',t:"Children's Hospital",s:'childrens+hospital+emergency',n:'Full-service pediatric ER',bc:'var(--sky)'},{icon:'🌸',t:'Pediatric Allergy Clinic',s:'pediatric+allergy+clinic',n:'Allergy testing & immunotherapy for kids',bc:'var(--leaf)'},{icon:'😮‍💨',t:'Asthma Specialist',s:'pediatric+asthma+pulmonologist',n:'Pulmonary function testing & asthma action plans',bc:'var(--bark)'},{icon:'👶',t:'Pediatrician',s:'pediatrician',n:'Primary care, vaccines, sick visits & physicals',bc:'var(--fern)'},{icon:'🏨',t:'Nearest ER',s:'emergency+room+hospital',n:'For emergencies — always call 911 first!',bc:'var(--coral)'}].map(s=>`<div class="clinic-card" onclick="window.open('https://www.google.com/maps/search/${s.s}+near+${q}','_blank')" style="cursor:pointer;border-left-color:${s.bc}"><div class="clinic-icon">${s.icon}</div><div><h4>${s.t} — ${city}</h4><p>${s.n}<br/>📍 Live results with hours, ratings &amp; distance for ${l}</p><span class="clinic-open">🔍 Click to find open near you</span></div></div>`).join('');}
+  document.getElementById('clinic-list').innerHTML=html;
+}
+
+// Charts
+const CL={};
+function mk(id,type,data,opts){if(CL[id])CL[id].destroy();CL[id]=new Chart(document.getElementById(id),{type,data,options:{responsive:true,...opts}});}
+function renderCharts(){
+  const g='rgba(45,106,79,.07)';
+  mk('aqiChart','line',{labels:L.aqiHistory.map(h=>h.label),datasets:[{label:`AQI — ${G.city||'Your Area'}`,data:L.aqiHistory.map(h=>h.v),borderColor:'#52b788',backgroundColor:'rgba(82,183,136,.1)',tension:.4,fill:true,pointRadius:2,pointBackgroundColor:'#52b788'}]},{plugins:{legend:{display:true,position:'bottom'}},scales:{y:{beginAtZero:true,grid:{color:g}},x:{grid:{display:false},ticks:{maxTicksLimit:8}}}});
+  mk('pollutantChart','doughnut',{labels:['PM2.5','PM10','NO₂','O₃'],datasets:[{data:[L.pm25||1,L.pm10||1,L.no2||1,L.o3||1],backgroundColor:['#e76f51','#e9c46a','#52b788','#457b9d'],borderWidth:3,borderColor:'#fff'}]},{plugins:{legend:{position:'right'},title:{display:true,text:`${G.city||'Local'} Readings (µg/m³)`}}});
+  mk('tempChart','line',{labels:L.tempHistory.map(h=>h.label),datasets:[{label:`Temp °F — ${G.city||'Your Area'}`,data:L.tempHistory.map(h=>h.v),borderColor:'#e9c46a',backgroundColor:'rgba(233,196,106,.1)',tension:.4,fill:true,pointRadius:2,pointBackgroundColor:'#e9c46a'}]},{plugins:{legend:{display:true,position:'bottom'}},scales:{y:{grid:{color:g}},x:{grid:{display:false},ticks:{maxTicksLimit:8}}}});
+  mk('pollenChart','bar',{labels:L.pollenForecast.map(d=>d.label),datasets:[{label:'Tree',data:L.pollenForecast.map(d=>d.tree),backgroundColor:'#52b788',borderRadius:5},{label:'Grass',data:L.pollenForecast.map(d=>d.grass),backgroundColor:'#e9c46a',borderRadius:5},{label:'Weed',data:L.pollenForecast.map(d=>d.weed),backgroundColor:'#e76f51',borderRadius:5}]},{plugins:{legend:{position:'bottom'},title:{display:true,text:`7-Day Pollen — ${G.city||'Your Area'}`}},scales:{y:{beginAtZero:true,grid:{color:g},title:{display:true,text:'µg/m³'}},x:{grid:{display:false}}}});
+  mk('asthmaChart','doughnut',{labels:['Pollen','Dust Mites','Pet Dander','Mold','Air Pollution','Exercise'],datasets:[{data:[28,22,18,14,12,6],backgroundColor:['#e9c46a','#e76f51','#52b788','#7d4e24','#457b9d','#74c69d'],borderWidth:3,borderColor:'#fff'}]},{plugins:{legend:{position:'right'}}});
+  mk('waterChart','doughnut',{labels:['Toilet','Shower','Laundry','Dishes','Outdoors','Drinking'],datasets:[{data:[27,22,18,12,14,7],backgroundColor:['#457b9d','#a8dadc','#52b788','#e9c46a','#7d4e24','#e76f51'],borderWidth:3,borderColor:'#fff'}]},{plugins:{legend:{position:'right'}}});
+  mk('conserveChart','line',{labels:['2019','2020','2021','2022','2023','2024','2025'],datasets:[{label:'Avg Usage (gal/day)',data:[100,98,94,89,85,82,78],borderColor:'#e76f51',backgroundColor:'rgba(231,111,81,.1)',fill:true,tension:.4},{label:'Target',data:[100,95,90,85,80,75,70],borderColor:'#52b788',borderDash:[5,5],tension:.4,fill:false}]},{plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:false,grid:{color:g}}}});
+}
+
+function showSeason(s){
+  document.querySelectorAll('.season-content').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.s-tab').forEach(e=>e.classList.remove('active'));
+  document.getElementById(s)?.classList.add('active');
+  document.getElementById('tab-'+s)?.classList.add('active');
+}
+
+// Chatbot
+const CR={
+  aqi:()=>`🌬️ <strong>Live AQI for ${loc()}: ${L.aqi}</strong> — ${aqiI(L.aqi).t}<br/><br/>• 0–50 🟢 Great day for outdoor play!<br/>• 51–100 🟡 Sensitive &amp; asthmatic kids limit strenuous activity<br/>• 101–150 🟠 Asthmatic kids stay indoors<br/>• 151+ 🔴 Everyone stay inside, inhalers ready!<br/><br/><em>Shriyan checks AQI every morning before going outside 🌿</em>`,
+  pollen:()=>`🌸 <strong>Live Pollen for ${loc()}:</strong><br/>🌳 Tree: <strong>${polI(L.treePollen).t}</strong><br/>🌾 Grass: <strong>${polI(L.grassPollen).t}</strong><br/>🌿 Weed: <strong>${polI(L.weedPollen).t}</strong><br/><br/>💡 Rain washes pollen away! Humidity is ${L.humidity}% — elevated humidity raises mold risk.`,
+  allergy:`🤧 <strong>Allergies vs Cold:</strong><br/><strong>Allergies:</strong> Itchy eyes, clear runny nose, sneezing fits, NO fever, lasts weeks<br/><strong>Cold:</strong> Sore throat, thick discharge, low fever, aches, lasts 7–10 days<br/><br/>💡 Same time every year? Likely allergies! Shriyan sees an allergist annually.`,
+  asthma:`😮‍💨 <strong>Asthma Emergency — Shriyan's tips:</strong><br/>🚨 Call 911 if lips turn blue or child can't speak<br/><br/>1. Sit upright — never lay flat<br/>2. Rescue inhaler: 2–4 puffs every 20 min<br/>3. Stay calm — it helps the child breathe<br/>4. Remove from trigger (smoke, pets, odors)<br/>5. No improvement in 15 min → ER immediately`,
+  water:`💧 <strong>Shriyan's water-saving tips:</strong><br/>🚿 5-minute showers (set a fun timer!)<br/>🪥 Turn off tap while brushing teeth<br/>🌱 Water plants in the early morning<br/>🪣 Collect rainwater for the garden<br/>♻️ Fix leaks — 1 drip/sec = 3,000 gal/year!<br/><br/>Make it a family Earth challenge! 🌍`,
+  flu:()=>`🏥 <strong>Flu guide — ${loc()}:</strong><br/>Go to urgent care if: Fever >104°F, difficulty breathing, not improving after 5 days, dehydration<br/>Call 911 if: Blue lips, extreme confusion, or seizure<br/><br/>💊 Antivirals most effective within 48 hours!<br/><br/>📍 <a href="#clinics" style="color:var(--leaf)">Find clinics near ${loc()} ↓</a>`,
+  shriyan:`👦 <strong>About Shriyan Ghosh:</strong><br/>I'm an 8-year-old 3rd grader at <strong>Poplar Hill Elementary</strong> in Murfreesboro, TN. I've had <strong>asthma since I was 2</strong> and built GOPAL to help every kid know their local air quality, pollen, and health risks! 🌿<br/><br/>🎋 I play the <strong>Bansuri</strong> — traditional Indian bamboo flute<br/>📹 YouTube: <a href="https://www.youtube.com/@Mini_ExplorYT" target="_blank" style="color:var(--leaf)">@Mini_ExplorYT</a><br/>🔬 Planning a <strong>STEM Club</strong> at Poplar Hill with Ms. Courtney Smith!`
+};
+
+function getResp(msg){
+  const m=msg.toLowerCase();
+  if(m.includes('aqi')||m.includes('air quality')||m.includes('pollution'))return CR.aqi();
+  if(m.includes('pollen'))return CR.pollen();
+  if(m.includes('allerg')||m.includes('cold')||m.includes('sneez'))return CR.allergy;
+  if(m.includes('asthma')||m.includes('breath')||m.includes('inhaler'))return CR.asthma;
+  if(m.includes('water')||m.includes('conserv'))return CR.water;
+  if(m.includes('flu')||m.includes('urgent')||m.includes('hospital')||m.includes('fever'))return CR.flu();
+  if(m.includes('shriyan')||m.includes('about')||m.includes('creator')||m.includes('founder')||m.includes('gopal'))return CR.shriyan;
+  return `Great question! 🌿 For <strong>${loc()}</strong> right now: AQI ${L.aqi} · ${L.temp}°F · Tree pollen: ${polI(L.treePollen).t}. For specific medical advice please consult a licensed healthcare provider. Check our <a href="#clinics" style="color:var(--leaf)">clinic finder</a> for local care! — Shriyan 🌱`;
+}
+
+function sendQ(msg){document.getElementById('chatInput').value=msg;sendMsg();}
+function sendMsg(){
+  const inp=document.getElementById('chatInput'),msg=inp.value.trim();if(!msg)return;
+  const wrap=document.getElementById('chatMessages');
+  wrap.innerHTML+=`<div class="msg user"><div class="msg-avatar">👤</div><div class="msg-bubble">${msg}</div></div>`;
+  inp.value='';
+  const tid='t'+Date.now();
+  wrap.innerHTML+=`<div class="msg bot" id="${tid}"><div class="msg-avatar">🌿</div><div class="msg-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div>`;
+  wrap.scrollTop=wrap.scrollHeight;
+  setTimeout(()=>{
+    document.getElementById(tid)?.remove();
+    wrap.innerHTML+=`<div class="msg bot"><div class="msg-avatar">🌿</div><div class="msg-bubble" style="white-space:pre-line">${getResp(msg)}</div></div>`;
+    wrap.scrollTop=wrap.scrollHeight;
+  },1200);
+}
+
+// Scroll fade
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.08});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// Boot
+(async()=>{
+  document.getElementById('loc-text').innerHTML='<span class="spinner"></span> Detecting your location…';
+  await getLocation();
+  document.getElementById('loc-text').innerHTML=`<span class="spinner"></span> Loading live data for ${loc()}…`;
+  await Promise.allSettled([fetchAQ(),fetchWeather(),fetchPollen()]);
+  renderLocBar();renderHero();renderAQI();renderPollen();renderSeasonal();renderClinics();renderCharts();
+})();
+</script>
+</body>
+</html>
